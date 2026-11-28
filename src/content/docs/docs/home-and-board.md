@@ -10,7 +10,7 @@ The Home tab lists your workspaces by what they need from you, most urgent first
 | Group | What is in it |
 | --- | --- |
 | Needs your input | Agents that have been quiet for 5 seconds, so they probably wait for you. Also runs that were cut off when `tess serve` stopped, with a Resume button when the agent has a `resume` command |
-| Ready to review | Agents that exited with code 0, agents you stopped, and work with an open pull request, with its CI check status |
+| Ready to review | Agents that exited with code 0, agents you stopped, and workspaces you opened a pull request from without running an agent. When a pull request is open, its CI check status shows under the workspace |
 | Failed | Agents that exited with another code, and workspaces whose setup failed |
 | Running | Agents that are working and printing output |
 | Not started | Workspaces where no agent has run yet |
