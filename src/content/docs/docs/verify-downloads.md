@@ -1,6 +1,7 @@
 ---
 title: Verify downloads
 description: Check that a Tessaly release or image was built by the project.
+since: v0.1.0
 ---
 
 Every release is signed with [cosign](https://docs.sigstore.dev/cosign/system_config/installation/) using the release workflow's GitHub identity, and has a build provenance attestation on GitHub. There is no signing key to leak. Checking both proves the files came from the Tessaly release workflow and were not changed.

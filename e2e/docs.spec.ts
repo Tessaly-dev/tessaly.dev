@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
 
 // Each docs screenshot ships in a light and a dark version, and only the one
@@ -15,3 +17,30 @@ for (const scheme of ['light', 'dark'] as const) {
     expect(await shown.getAttribute('src')).toContain(`board-${scheme}`);
   });
 }
+
+// Every feature page says which release first had the feature. Pages that
+// describe no one feature are left out here.
+const noFeature = new Set(['index', 'troubleshooting']);
+const docsDir = 'src/content/docs/docs';
+const files = readdirSync(docsDir, { recursive: true, encoding: 'utf8' }).filter((f) => /\.mdx?$/.test(f));
+
+test('every feature docs page sets since', () => {
+  expect(files.length).toBeGreaterThan(0);
+  for (const file of files) {
+    if (noFeature.has(file.replace(/\.mdx?$/, ''))) continue;
+    const frontmatter = readFileSync(join(docsDir, file), 'utf8').split(/^---$/m)[1] ?? '';
+    expect(frontmatter, `${file}: add "since: vX.Y.Z" to the frontmatter`).toMatch(/^since: v\d+\.\d+\.\d+$/m);
+  }
+});
+
+test('a feature page shows the version it is available since, under its title', async ({ page }) => {
+  await page.goto('/docs/workspaces/');
+  const note = page.locator('h1 + .since');
+  await expect(note).toHaveText('Available since v0.1.0');
+  await expect(note.getByRole('link', { name: 'v0.1.0' })).toHaveAttribute('href', '/changelog/');
+});
+
+test('a page with no since shows no note', async ({ page }) => {
+  await page.goto('/docs/troubleshooting/');
+  await expect(page.locator('.since')).toHaveCount(0);
+});

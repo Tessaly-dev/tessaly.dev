@@ -1,6 +1,7 @@
 ---
 title: Tailscale
 description: Reach Tessaly from your phone and laptops over Tailscale, with HTTPS and passkeys.
+since: v0.1.0
 ---
 
 [Tailscale](https://tailscale.com) puts your devices on a private network, your tailnet. With `tailscale serve`, Tessaly gets an HTTPS address on that network, so passkeys work and nothing is open to the internet.
