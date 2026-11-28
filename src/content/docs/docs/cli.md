@@ -14,7 +14,7 @@ tess serve [--port 7777] [--listen 127.0.0.1] [--allow-token-login]
 | Flag | Default | What it does |
 | --- | --- | --- |
 | `--port` | `7777` | The port to listen on |
-| `--listen` | `127.0.0.1` | The IP address to listen on. Keep the default unless tess runs in a container or you reach it [over a VPN](/docs/remote-access/#vpn) |
+| `--listen` | `127.0.0.1` | The IP address to listen on. Keep the default unless tess runs in a container or you reach it [over a VPN](/docs/remote-access/tailscale/#without-tailscale-serve) |
 | `--allow-token-login` | off | Keep token sign-in on after you add a passkey |
 
 Only one `tess serve` can use a data folder at a time.

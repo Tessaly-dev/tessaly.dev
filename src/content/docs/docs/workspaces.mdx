@@ -3,6 +3,9 @@ title: Workspaces
 description: Give each task its own branch and worktree, review its changes and archive it.
 ---
 
+import Screenshot from '../../../components/Screenshot.astro';
+
+
 A workspace is one task in one repository. It has its own git branch and its own worktree, so several agents can work side by side without touching each other's files.
 
 ## Create a workspace
@@ -10,6 +13,8 @@ A workspace is one task in one repository. It has its own git branch and its own
 1. On the Home tab, select New workspace. The form shows on its own when you have none.
 2. Pick a repository and type a name, such as `fix login`.
 3. Select Create workspace.
+
+<Screenshot name="new-workspace" alt="The new workspace form with a Repository menu, a Workspace name field and the branch name it will create" />
 
 Tessaly turns the name into lower-case letters, digits and dashes, such as `fix-login`. Then it creates the branch `tess/fix-login` from the repository's current `HEAD`, and checks it out in a new worktree at `~/.tessaly/worktrees/<repo>/fix-login`.
 
@@ -29,6 +34,8 @@ Tessaly never reuses a branch. If `tess/<name>` already exists, pick another nam
 ## Review changes
 
 Open a workspace and select Review changes. Tessaly shows everything the workspace changed since it was created: commits on its branch, staged and unstaged edits, and new files git does not ignore. Each file shows its added and removed lines.
+
+<Screenshot name="changes" alt="The changes panel showing one changed file with its added and removed lines" />
 
 Select Refresh changes to load the diff again while an agent works. A very large diff stops at 1 MiB or 500 new files, and the panel says so.
 

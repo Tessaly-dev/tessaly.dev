@@ -51,7 +51,21 @@ export default defineConfig({
         },
         {
           label: 'Run it your way',
-          items: ['docs/remote-access', 'docs/docker', 'docs/verify-downloads'],
+          items: [
+            {
+              label: 'Remote access',
+              items: [
+                'docs/remote-access',
+                'docs/remote-access/ssh-tunnel',
+                'docs/remote-access/tailscale',
+                'docs/remote-access/reverse-proxy',
+                'docs/remote-access/cloudflare-tunnel',
+                'docs/remote-access/ngrok',
+              ],
+            },
+            'docs/docker',
+            'docs/verify-downloads',
+          ],
         },
         {
           label: 'Reference',

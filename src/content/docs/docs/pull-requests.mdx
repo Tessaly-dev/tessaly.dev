@@ -3,6 +3,9 @@ title: Pull requests
 description: Open a GitHub pull request from a workspace and follow its CI checks.
 ---
 
+import Screenshot from '../../../components/Screenshot.astro';
+
+
 When a workspace's work is ready, you can open a pull request on GitHub without leaving Tessaly.
 
 ## Set up GitHub
@@ -25,6 +28,8 @@ Each repository needs a remote named `origin` on GitHub.
 3. Add a description if you want one.
 4. Select Open pull request.
 
+<Screenshot name="open-pull-request" alt="The Pull request panel with Title and Description fields and an Open pull request button" />
+
 Tessaly then:
 
 1. commits any changes and new files, with the title as the commit message and your git name and email
@@ -42,6 +47,8 @@ Once a pull request is open, the panel shows Push changes and a commit message f
 ## Check status
 
 Once a pull request is open, Tessaly checks its CI status every minute and right after each push. The Pull request panel lists every check, failed ones first, with a link to each.
+
+<Screenshot name="pull-request-checks" alt="The Pull request panel listing a failed, a running and a passed check" />
 
 On the Home tab, the workspace shows under Ready to review as "Pull request open" with "checks passed", "checks running" or "checks failing".
 

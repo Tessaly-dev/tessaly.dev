@@ -3,6 +3,9 @@ title: Home and Board
 description: See which workspaces need you, and every task at a glance.
 ---
 
+import Screenshot from '../../../components/Screenshot.astro';
+
+
 ## Home
 
 The Home tab lists your workspaces by what they need from you, most urgent first:
@@ -15,6 +18,8 @@ The Home tab lists your workspaces by what they need from you, most urgent first
 | Running | Agents that are working and printing output |
 | Not started | Workspaces where no agent has run yet |
 
+<Screenshot name="home" alt="The Home tab with workspaces under Needs your input, Ready to review, Running and Not started" />
+
 Empty groups are hidden, and archived workspaces do not show. The list updates every 2 seconds, so workspaces move between groups on their own.
 
 Needs your input is a guess. Tessaly cannot read what an agent prints, so an agent that thinks for 5 seconds without printing also lands there.
@@ -24,5 +29,7 @@ Click a workspace to open it beside the list. You see its repository, branch and
 ## Board
 
 The Board tab shows every workspace as a card in a column for its stage: Not started, Running, Needs your input, Ready to review, Failed and Archived. Use it to see all your tasks at once.
+
+<Screenshot name="board" alt="The Board tab with a column for each stage" />
 
 Click a card to open the workspace on the Home tab. Archived cards show the branch that was kept, and do not open.

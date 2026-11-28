@@ -33,14 +33,29 @@ When a feature lands or changes on `main` of the main repo, one pull request her
 1. Add or update its docs page under `src/content/docs/docs/`.
 2. On the landing page, drop the card's `soon` flag or add a card.
 3. In `src/data/roadmap.ts`, move the item to "today" with a link to its docs page.
+4. If the feature changes what the UI shows, rerun the screenshot script (see below), add a capture for any new screen to it, and check the PNGs in the diff before you commit.
 
 The marketing pages share their header, footer and styles through [`src/layouts/Site.astro`](src/layouts/Site.astro) and [`src/styles/site.css`](src/styles/site.css).
 
-The screenshots in [`src/assets/screenshots/`](src/assets/screenshots/) are real captures of the UI. To refresh them, build `tess` in the main repo, then run:
+## Screenshots
+
+The screenshots in [`src/assets/screenshots/`](src/assets/screenshots/) are real captures of the UI, each in a light and a dark version. To refresh them all, build `tess` from `main` of the main repo, then run:
 
 ```sh
 node scripts/capture-screenshots.cjs ../tessaly/bin/tess
 ```
+
+The script uses demo data only: a throwaway data folder, a demo repo, fake agents, a local bare repo as `origin` and a fake `gh`. It never touches your own repos, `~/.tessaly` or GitHub, and it rewrites the temp path to `/home/you/code` before each capture. Set `PW_CHROMIUM_PATH` to use a Chromium you already have.
+
+To show a screenshot on a docs page, the page must be `.mdx`:
+
+```mdx
+import Screenshot from '../../../components/Screenshot.astro';
+
+<Screenshot name="board" alt="The Board tab with a column for each stage" />
+```
+
+`name` is the file name without `-light.png` or `-dark.png`. The page shows the version that matches the reader's theme.
 
 ## Writing the docs
 

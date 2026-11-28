@@ -2,77 +2,205 @@
 const { chromium } = require('@playwright/test');
 const { spawn, execFileSync } = require('node:child_process');
 const fs = require('node:fs'), path = require('node:path'), os = require('node:os');
+
 // Usage: node scripts/capture-screenshots.cjs <path to tess binary>
-// Runs tess serve with a demo repo and two fake agents, then saves light and
-// dark screenshots of the Home tab into src/assets/screenshots/.
+//
+// Runs tess serve on demo data only: a throwaway data folder, a demo repo,
+// fake agents, a local bare repo as origin and a fake gh that "opens" a pull
+// request and reports checks. Nothing touches your own repos, ~/.tessaly or
+// GitHub. Saves light and dark PNGs into src/assets/screenshots/.
 const bin = process.argv[2];
-if (!bin) { console.error("Usage: node scripts/capture-screenshots.cjs <path to tess>"); process.exit(2); }
+if (!bin) { console.error('Usage: node scripts/capture-screenshots.cjs <path to tess>'); process.exit(2); }
 const out = path.resolve(__dirname, '../src/assets/screenshots');
-(async () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'tess-shot-'));
-  const home = path.join(root, 'home'); fs.mkdirSync(home, { mode: 0o700 });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// The temp folder name is random, so screenshots show this path instead.
+const SHOWN_ROOT = '/home/you/code';
+
+function write(file, text, mode = 0o644) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, text, { mode });
+}
+
+function setup(root) {
+  const home = path.join(root, 'home');
+  fs.mkdirSync(home, { mode: 0o700 });
+  const userHome = path.join(root, 'user');
+  write(path.join(userHome, '.gitconfig'), '[user]\n\tname = Demo\n\temail = demo@example.com\n');
+
+  // A demo agent: prints a short session, edits a file, then waits for you.
   const agent = path.join(root, 'agent.sh');
-  fs.writeFileSync(agent, `#!/bin/sh
+  write(agent, `#!/bin/sh
 echo "Task: $1"
 echo
 echo "Reading src/auth/session.ts"
 echo "Reading src/auth/login.ts"
 echo "Found it: the session cookie is set before the redirect."
 echo "Editing src/auth/login.ts"
+cat > src/auth/login.ts <<'EOF'
+import { redirect } from "./redirect";
+import { setSession } from "./session";
+
+export async function login(user: string, next: string) {
+  const session = await setSession(user);
+  // Redirect only once the cookie is set, so the next page sees it.
+  await session.saved;
+  return redirect(next);
+}
+EOF
 echo "Running npm test -- auth"
 echo "  PASS  src/auth/login.test.ts (12 tests)"
 echo
 echo "Done. Should I also add a test for an expired session? (y/n)"
 exec cat
-`, { mode: 0o755 });
+`, 0o755);
   const busy = path.join(root, 'busy.sh');
-  fs.writeFileSync(busy, `#!/bin/sh
+  write(busy, `#!/bin/sh
 echo "Task: $1"; i=0; while true; do i=$((i+1)); echo "Checking package $i of 84"; sleep 1; done
-`, { mode: 0o755 });
-  fs.writeFileSync(path.join(home, 'config.toml'),
-    `[agents.agent]\ncommand = ["${agent}", "{prompt}"]\n[agents.busy]\ncommand = ["${busy}", "{prompt}"]\n`, { mode: 0o600 });
-  const repo = path.join(root, 'web-app'); fs.mkdirSync(repo);
-  const git = (...a) => execFileSync('git', ['-c', 'user.name=Demo', '-c', 'user.email=demo@example.com', ...a], { cwd: repo });
-  git('init', '-q'); git('commit', '-q', '--allow-empty', '-m', 'first');
-  const port = 47999, url = `http://127.0.0.1:${port}`;
-  const proc = spawn(bin, ['serve', '--port', String(port)], { env: { ...process.env, TESSALY_HOME: home }, stdio: 'ignore' });
-  for (let i = 0; i < 100; i++) { try { if ((await fetch(url + '/healthz')).ok) break; } catch {} await new Promise(r => setTimeout(r, 100)); }
-  const token = fs.readFileSync(path.join(home, 'token'), 'utf8').trim();
-  const browser = await chromium.launch();
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 760 }, deviceScaleFactor: 2 });
-  const page = await ctx.newPage();
-  await page.goto(`${url}/#token=${token}`);
-  await page.getByRole('button', { name: 'Sign out' }).waitFor();
-  await page.getByRole('tab', { name: 'Repositories' }).click();
-  await page.getByLabel('Repository folder').fill(repo);
-  await page.getByRole('button', { name: 'Add repository' }).click();
-  await page.getByRole('listitem').filter({ hasText: repo }).waitFor();
-  await page.getByRole('tab', { name: 'Home' }).click();
-  const make = async (name, agentName, prompt, stop) => {
-    const nb = page.getByRole('button', { name: 'New workspace' });
-    if (await nb.isVisible()) await nb.click();
-    await page.getByLabel('Workspace name').fill(name);
-    await page.getByRole('button', { name: 'Create workspace' }).click();
-    const d = page.getByRole('region', { name: 'Workspace' });
-    await d.getByRole('heading', { name }).waitFor();
-    if (!agentName) return;
-    const sel = d.getByLabel('Agent'); if (await sel.count()) await sel.selectOption(agentName);
-    await d.getByLabel('Prompt').fill(prompt);
-    await d.getByRole('button', { name: 'Start agent' }).click();
-    await page.waitForTimeout(1500);
-    if (stop) { await d.getByRole('button', { name: 'Stop agent' }).click(); await page.waitForTimeout(800); }
-  };
-  await make('write-docs');
-  await make('add-dark-mode', 'agent', 'add a dark mode toggle', true);
-  await make('update-deps', 'busy', 'update dependencies');
-  await make('fix-login', 'agent', 'fix the login redirect loop');
-  await page.waitForTimeout(7000);
-  await page.getByRole('region', { name: 'Needs your input' }).getByText('fix-login').click();
-  await page.waitForTimeout(1500);
-  await page.mouse.move(0, 0);
-  await page.screenshot({ path: path.join(out, 'home-light.png') });
-  await page.emulateMedia({ colorScheme: 'dark' });
-  await page.waitForTimeout(800);
-  await page.screenshot({ path: path.join(out, 'home-dark.png') });
-  await browser.close(); proc.kill('SIGTERM');
-})().catch(e => { console.error(e); process.exit(1); });
+`, 0o755);
+  write(path.join(home, 'config.toml'),
+    `[agents.agent]\ncommand = ["${agent}", "{prompt}"]\n[agents.busy]\ncommand = ["${busy}", "{prompt}"]\n`, 0o600);
+
+  // A fake gh: "opens" a pull request and reports three checks.
+  const fakeBin = path.join(root, 'bin');
+  write(path.join(fakeBin, 'gh'), `#!/bin/sh
+case "$1 $2" in
+  "pr create") cat >/dev/null; echo "https://github.com/demo/web-app/pull/42" ;;
+  "pr view") echo "https://github.com/demo/web-app/pull/42" ;;
+  "pr checks") echo '[{"name":"lint","bucket":"pass","link":"https://github.com/demo/web-app/actions/runs/1"},{"name":"test (ubuntu)","bucket":"fail","link":"https://github.com/demo/web-app/actions/runs/2"},{"name":"test (macos)","bucket":"pending","link":"https://github.com/demo/web-app/actions/runs/3"}]'; exit 1 ;;
+  *) echo "fake gh: $*" >&2; exit 1 ;;
+esac
+`, 0o755);
+
+  // The demo repo, with a local bare repo as its origin.
+  const code = path.join(root, 'code');
+  const repo = path.join(code, 'web-app');
+  const origin = path.join(root, 'origin.git');
+  const git = (cwd, ...a) => execFileSync('git', ['-c', 'user.name=Demo', '-c', 'user.email=demo@example.com', ...a], { cwd, stdio: 'pipe' });
+  fs.mkdirSync(repo, { recursive: true });
+  git(root, 'init', '-q', '--bare', origin);
+  git(repo, 'init', '-q', '-b', 'main');
+  write(path.join(repo, 'src/auth/login.ts'), `import { redirect } from "./redirect";
+import { setSession } from "./session";
+
+export async function login(user: string, next: string) {
+  setSession(user);
+  return redirect(next);
+}
+`);
+  write(path.join(repo, 'README.md'), '# web-app\n');
+  git(repo, 'add', '.');
+  git(repo, 'commit', '-q', '-m', 'first');
+  git(repo, 'remote', 'add', 'origin', origin);
+  git(repo, 'push', '-q', 'origin', 'main');
+  return { home, userHome, fakeBin, code, repo };
+}
+
+(async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'tess-shot-'));
+  const { home, userHome, fakeBin, code, repo } = setup(root);
+  const port = 47999, url = `http://localhost:${port}`;
+  const env = { ...process.env, TESSALY_HOME: home, HOME: userHome, PATH: `${fakeBin}:${process.env.PATH}` };
+  const proc = spawn(bin, ['serve', '--port', String(port)], { env, stdio: 'ignore' });
+  try {
+    for (let i = 0; i < 100; i++) { try { if ((await fetch(url + '/healthz')).ok) break; } catch {} await sleep(100); }
+    const token = fs.readFileSync(path.join(home, 'token'), 'utf8').trim();
+    const browser = await chromium.launch(process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {});
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 760 }, deviceScaleFactor: 2 });
+    const page = await ctx.newPage();
+
+    // shot saves a light and a dark PNG: the whole page, the top `height`
+    // pixels of it, or one element with a margin around it.
+    const shot = async (name, { el, height } = {}) => {
+      await page.mouse.move(0, 0);
+      await page.evaluate(([from, to]) => {
+        const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        for (let n = w.nextNode(); n; n = w.nextNode()) if (n.nodeValue.includes(from)) n.nodeValue = n.nodeValue.split(from).join(to);
+        for (const i of document.querySelectorAll('input')) if (i.value.includes(from)) i.value = i.value.split(from).join(to);
+      }, [code, SHOWN_ROOT]);
+      for (const scheme of ['light', 'dark']) {
+        await page.emulateMedia({ colorScheme: scheme });
+        await sleep(400);
+        let clip;
+        if (el) {
+          // Page coordinates, since a full-page clip ignores scrolling.
+          const b = await el.evaluate((n) => { const r = n.getBoundingClientRect(); return { x: r.x + scrollX, y: r.y + scrollY, width: r.width, height: r.height }; });
+          const m = 16;
+          clip = { x: Math.max(0, b.x - m), y: Math.max(0, b.y - m), width: b.width + 2 * m, height: b.height + 2 * m };
+        } else if (height) {
+          clip = { x: 0, y: 0, width: 1280, height };
+        }
+        await page.screenshot({ path: path.join(out, `${name}-${scheme}.png`), clip, fullPage: Boolean(el) });
+      }
+      await page.emulateMedia({ colorScheme: 'light' });
+    };
+
+    // Sign-in page, before signing in.
+    await page.goto(url);
+    await page.getByRole('heading', { name: 'Sign in' }).waitFor();
+    await shot('sign-in', { height: 480 });
+
+    await page.goto(`${url}/#token=${token}`);
+    await page.getByRole('button', { name: 'Sign out' }).waitFor();
+
+    await page.getByRole('tab', { name: 'Passkeys' }).click();
+    await page.getByRole('heading', { name: 'Passkeys' }).waitFor();
+    await shot('passkeys', { height: 520 });
+
+    await page.getByRole('tab', { name: 'Repositories' }).click();
+    await page.getByLabel('Repository folder').fill(repo);
+    await page.getByRole('button', { name: 'Add repository' }).click();
+    await page.getByRole('listitem').filter({ hasText: repo }).waitFor();
+    await page.getByLabel('Repository folder').fill('');
+    await shot('repositories', { height: 420 });
+
+    await page.getByRole('tab', { name: 'Home' }).click();
+    const detail = page.getByRole('region', { name: 'Workspace' });
+    await page.getByLabel('Workspace name').fill('fix-login');
+    await shot('new-workspace', { height: 700 });
+
+    const make = async (name, agentName, prompt, stop) => {
+      const nb = page.getByRole('button', { name: 'New workspace' });
+      if (await nb.isVisible() && (await nb.getAttribute('aria-expanded')) !== 'true') await nb.click();
+      await page.getByLabel('Workspace name').fill(name);
+      await page.getByRole('button', { name: 'Create workspace' }).click();
+      await detail.getByRole('heading', { name }).waitFor();
+      if (!agentName) return;
+      const sel = detail.getByLabel('Agent'); if (await sel.count()) await sel.selectOption(agentName);
+      await detail.getByLabel('Prompt').fill(prompt);
+      await detail.getByRole('button', { name: 'Start agent' }).click();
+      await sleep(1500);
+      if (stop) { await detail.getByRole('button', { name: 'Stop agent' }).click(); await sleep(800); }
+    };
+    await make('write-docs');
+    await make('add-dark-mode', 'agent', 'add a dark mode toggle', true);
+
+    // Review the stopped workspace's changes, then open its pull request.
+    await detail.getByRole('button', { name: 'Review changes' }).click();
+    const changes = detail.getByRole('region', { name: 'Changes' });
+    await changes.getByText('src/auth/login.ts').first().waitFor();
+    await shot('changes', { el: changes });
+    const ship = detail.getByRole('region', { name: 'Pull request' });
+    await ship.getByLabel('Description').fill('Adds a dark mode toggle to the settings menu.');
+    await shot('open-pull-request', { el: ship });
+    await ship.getByRole('button', { name: 'Open pull request' }).click();
+    await ship.getByRole('region', { name: 'Checks' }).waitFor({ timeout: 15000 });
+    await sleep(500);
+    await shot('pull-request-checks', { el: ship });
+
+    await make('update-deps', 'busy', 'update dependencies');
+    await make('fix-login', 'agent', 'fix the login redirect loop');
+    await sleep(7000);
+    await page.getByRole('region', { name: 'Needs your input' }).getByText('fix-login').click();
+    await sleep(1500);
+    await shot('home');
+
+    await page.getByRole('tab', { name: 'Board' }).click();
+    await sleep(800);
+    await shot('board', { height: 440 });
+
+    await browser.close();
+  } finally {
+    proc.kill('SIGTERM');
+  }
+})().catch((e) => { console.error(e); process.exit(1); });

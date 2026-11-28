@@ -3,6 +3,9 @@ title: Sign in
 description: Sign in with the login token, add a passkey, and reset sign-in if you lose it.
 ---
 
+import Screenshot from '../../../components/Screenshot.astro';
+
+
 Tessaly runs with your user's rights, so every request needs you to sign in. You sign in with the login token the first time, then add a passkey. Once you have a passkey, the token no longer signs in.
 
 ## First sign-in with the token
@@ -11,6 +14,8 @@ The first time `tess serve` starts, it writes a random login token to `~/.tessal
 
 - In a terminal, `tess serve` prints a link such as `http://localhost:7777/#token=...`. Open it and you are signed in. The page removes the token from the address bar.
 - When `tess serve` runs without a terminal, for example under systemd, it prints only the path of the token file. Open `http://localhost:7777`, then paste the token from that file into the form.
+
+<Screenshot name="sign-in" alt="The sign-in page with a Token field and a Sign in button" />
 
 Keep the token secret. While token sign-in is on, anyone who has it can use Tessaly as you. Do not paste it into chats or commit it.
 
@@ -21,6 +26,8 @@ A passkey signs you in with your fingerprint, face or device PIN. It cannot be p
 1. Sign in with the token at `http://localhost:7777`.
 2. Open the Passkeys tab.
 3. Give the passkey a name and select Add a passkey.
+
+<Screenshot name="passkeys" alt="The Passkeys tab with a Passkey name field and an Add a passkey button" />
 
 Next time, select Sign in with a passkey.
 
