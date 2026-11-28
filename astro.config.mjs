@@ -47,6 +47,7 @@ export default defineConfig({
             'docs/workspaces',
             'docs/home-and-board',
             'docs/pull-requests',
+            'docs/updates',
           ],
         },
         {

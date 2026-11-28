@@ -33,6 +33,7 @@ export const lanes: RoadmapLane[] = [
       { title: 'GitHub pull requests and checks', body: 'Open a pull request through your own gh sign-in and follow its CI checks.', docs: '/docs/pull-requests/' },
       { title: 'Passkeys', body: 'Sign in with a passkey, with a login token as the fallback and tess auth reset on the host.', docs: '/docs/sign-in/' },
       { title: 'Remote access', body: 'Reach Tessaly over an SSH tunnel, Tailscale, Cloudflare Tunnel, ngrok or your own HTTPS reverse proxy.', docs: '/docs/remote-access/' },
+      { title: 'New version notice', body: 'See when a new release is out on your channel, with a link to what changed. Turn it off in Settings or config.toml.', docs: '/docs/updates/' },
       { title: 'Signed builds', body: 'The release pipeline signs with cosign and attaches an SBOM and build provenance.', docs: '/docs/verify-downloads/' },
     ],
   },
