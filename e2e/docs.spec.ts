@@ -18,6 +18,13 @@ for (const scheme of ['light', 'dark'] as const) {
   });
 }
 
+test('the updates page is in the sidebar and links to the changelog', async ({ page }) => {
+  await page.goto('/docs/');
+  await page.getByRole('link', { name: 'Updates', exact: true }).first().click();
+  await expect(page).toHaveURL(/\/docs\/updates\/$/);
+  await expect(page.getByRole('heading', { name: 'Turn it off' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'changelog' }).first()).toHaveAttribute('href', 'https://tessaly.dev/changelog/');
+});
 // Every feature page says which release first had the feature. Pages that
 // describe no one feature are left out here.
 const noFeature = new Set(['index', 'troubleshooting']);
