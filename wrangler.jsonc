@@ -1,0 +1,14 @@
+// Cloudflare Workers config for tessaly.dev. The site is static: Astro
+// builds it into dist/, and the Worker only serves those files. There is no
+// adapter, no server code and no bindings. Security headers live in
+// public/_headers, which Astro copies into dist/.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "tessaly-dev",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

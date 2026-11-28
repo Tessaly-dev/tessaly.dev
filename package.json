@@ -19,6 +19,7 @@
     "starlight-links-validator": "0.27.1"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.1"
+    "@playwright/test": "1.65.1",
+    "wrangler": "4.169.0"
   }
 }
