@@ -1,0 +1,29 @@
+/* Tessaly colours: amber on ink in dark mode, amber on Cloud Dancer in
+   light mode. No purples: the note and tip asides use slate instead. */
+:root {
+  --sl-color-accent-low: #3a2508;
+  --sl-color-accent: #f5b544;
+  --sl-color-accent-high: #fde7bf;
+  --sl-color-black: #121417;
+  --sl-color-blue-low: #1d2b38;
+  --sl-color-blue: #8fb3cf;
+  --sl-color-blue-high: #dfe8f0;
+  --sl-color-purple-low: #1d2b38;
+  --sl-color-purple: #8fb3cf;
+  --sl-color-purple-high: #dfe8f0;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #f6dfc0;
+  --sl-color-accent: #b4530a;
+  --sl-color-accent-high: #5c2a04;
+  --sl-color-black: #f0eee9;
+  --sl-color-bg-nav: #e8e5de;
+  --sl-color-bg-sidebar: #f0eee9;
+  --sl-color-blue-low: #dfe6ec;
+  --sl-color-blue: #3d5a73;
+  --sl-color-blue-high: #1d2b38;
+  --sl-color-purple-low: #dfe6ec;
+  --sl-color-purple: #3d5a73;
+  --sl-color-purple-high: #1d2b38;
+}

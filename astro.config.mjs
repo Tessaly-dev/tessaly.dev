@@ -1,0 +1,63 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+import starlightLinksValidator from 'starlight-links-validator';
+
+// Docs live under /docs on the main site. Every page sits in
+// src/content/docs/docs/, so its URL starts with /docs/.
+export default defineConfig({
+  site: 'https://tessaly.dev',
+  trailingSlash: 'always',
+  integrations: [
+    starlight({
+      title: 'Tessaly',
+      description: 'Run many coding agents in parallel, on your own machine.',
+      logo: {
+        light: './src/assets/logo-light.svg',
+        dark: './src/assets/logo-dark.svg',
+        alt: 'Tessaly',
+      },
+      favicon: '/favicon.svg',
+      head: [
+        { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: 'any' } },
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
+      ],
+      customCss: ['./src/styles/theme.css'],
+      social: [
+        { icon: 'github', label: 'GitHub', href: 'https://github.com/tessaly-dev/tessaly' },
+      ],
+      editLink: {
+        baseUrl: 'https://github.com/tessaly-dev/tessaly.dev/edit/main/',
+      },
+      plugins: [starlightLinksValidator()],
+      sidebar: [
+        {
+          label: 'Start here',
+          items: [
+            { label: 'Introduction', slug: 'docs' },
+            'docs/install',
+            'docs/sign-in',
+          ],
+        },
+        {
+          label: 'Use Tessaly',
+          items: [
+            'docs/repositories',
+            'docs/agents',
+            'docs/workspaces',
+            'docs/home-and-board',
+            'docs/pull-requests',
+          ],
+        },
+        {
+          label: 'Run it your way',
+          items: ['docs/remote-access', 'docs/docker', 'docs/verify-downloads'],
+        },
+        {
+          label: 'Reference',
+          items: ['docs/configuration', 'docs/cli', 'docs/troubleshooting'],
+        },
+      ],
+    }),
+  ],
+});
