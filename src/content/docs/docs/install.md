@@ -7,13 +7,25 @@ description: Install tess with Homebrew, the install script, Docker or from sour
 Tessaly has no published release yet, so Homebrew, the install script and the Docker image do not work until the first one. For now, [build from source](#build-from-source).
 :::
 
+## Choose a channel
+
+Tessaly has two release channels:
+
+- **Stable** is the default. It gets bug fixes and moves to the next minor version a week after that version comes out.
+- **Beta** has the newest minor version, with new features every week. Fixes reach it every day.
+
+Each minor version gets fixes for two weeks, first on beta and then on stable. Pick a channel when you install, as below.
+
 ## Homebrew
 
 On macOS or Linux:
 
 ```sh
-brew install tessaly-dev/tap/tess
+brew install tessaly-dev/tap/tess        # stable
+brew install tessaly-dev/tap/tess@beta   # beta
 ```
+
+You can have one of them at a time. To switch, uninstall one and install the other.
 
 The macOS binary is not notarized by Apple. The cask removes the quarantine flag after Homebrew has checked the download's SHA-256.
 
@@ -29,11 +41,12 @@ You can set these before `sh`:
 
 | Variable | What it does |
 | --- | --- |
-| `TESS_VERSION` | Install this version, such as `v0.1.0`, instead of the latest |
+| `TESS_CHANNEL` | `stable` (the default) or `beta` |
+| `TESS_VERSION` | Install this version, such as `v0.1.0`, instead of the newest on your channel |
 | `TESS_INSTALL_DIR` | Install into this folder instead of `~/.local/bin` |
 | `TESS_REQUIRE_SIGNATURE=1` | Stop if cosign is missing |
 
-For example: `curl -fsSL ... | TESS_VERSION=v0.1.0 sh`.
+For example: `curl -fsSL ... | TESS_CHANNEL=beta sh`.
 
 ## Docker
 
@@ -42,10 +55,10 @@ docker run -d --name tess \
   -p 127.0.0.1:7777:7777 \
   -v tess-data:/data \
   -v "$HOME/code:/home/tess/code" \
-  ghcr.io/tessaly-dev/tessaly:latest
+  ghcr.io/tessaly-dev/tessaly:stable
 ```
 
-See [Docker](/docs/docker/) for ports, volumes and adding your agents.
+Use `:beta` for the beta channel. See [Docker](/docs/docker/) for ports, volumes and adding your agents.
 
 ## Build from source
 

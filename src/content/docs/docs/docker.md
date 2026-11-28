@@ -7,7 +7,7 @@ description: Run tess in a container, add your agents and reach it safely.
 Each release will push a `tess` image for linux/amd64 and linux/arm64 to `ghcr.io/tessaly-dev/tessaly`. There is no release yet, so the image is not published.
 :::
 
-Tags are the version, such as `v0.1.0`, and `latest` for the newest full release.
+Tags are the version, such as `v0.1.0`, `stable` and `latest` for the stable channel, and `beta` for the beta channel. See [Choose a channel](/docs/install/#choose-a-channel).
 
 ## Run it
 
@@ -16,7 +16,7 @@ docker run -d --name tess \
   -p 127.0.0.1:7777:7777 \
   -v tess-data:/data \
   -v "$HOME/code:/home/tess/code" \
-  ghcr.io/tessaly-dev/tessaly:latest
+  ghcr.io/tessaly-dev/tessaly:stable
 docker exec tess cat /data/token
 ```
 
@@ -37,7 +37,7 @@ To use port 8080, change both sides and pass the port to tess:
 docker run -d --name tess \
   -p 127.0.0.1:8080:8080 \
   -v tess-data:/data \
-  ghcr.io/tessaly-dev/tessaly:latest \
+  ghcr.io/tessaly-dev/tessaly:stable \
   serve --listen 0.0.0.0 --port 8080
 ```
 
