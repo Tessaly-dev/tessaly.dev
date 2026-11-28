@@ -32,8 +32,17 @@ Tessaly only answers to `localhost:<port>`, `127.0.0.1:<port>` and your `public_
 
 ## An agent will not start
 
-- The agent is not in `config.toml`, or you did not restart `tess serve` after adding it.
-- The program is not on the `PATH` of the user that runs `tess serve`.
+- No agent is set up. Add one on the Settings tab. See [Set up an agent](/docs/agents/#set-up-an-agent).
+- You added the agent to `config.toml` and did not restart `tess serve`.
+- The program is not on the `PATH` of the user that runs `tess serve`. This is often the case when `tess serve` runs as a service, which gets a shorter `PATH` than your shell. Use the absolute path of the program instead.
+
+## Settings does not find my agent CLI
+
+Tessaly looks on the `PATH` of `tess serve`, not of your shell. Add the agent with the form and the absolute path of the program, such as the output of `command -v claude`.
+
+## Saving an agent asks for my passkey
+
+Once you have a passkey, Tessaly asks for it before any change to agents, unless you used it in the last 5 minutes. Passkeys work only at their own address. If you opened Tessaly at another address, open the one the Passkeys tab names.
 - 16 agents already run. Stop one.
 
 ## Archive refuses

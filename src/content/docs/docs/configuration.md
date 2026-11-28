@@ -56,11 +56,11 @@ How Tessaly checks for new versions. Leave it out to check once a day on the sta
 
 ### [agents.\<name\>]
 
-One section per agent CLI. The name uses lower-case letters, digits and dashes, up to 32 characters.
+One section per agent CLI. The name uses lower-case letters, digits and dashes, up to 32 characters. You can also add agents on the Settings tab, with no restart. An agent in this file cannot be changed there, and the Settings tab cannot add another agent with its name.
 
 | Key | Required | What it does |
 | --- | --- | --- |
-| `command` | Yes | The program and its arguments, as a list. `{prompt}` and `{prompt_file}` as whole arguments become the prompt or the path of a file that holds it |
+| `command` | Yes | The program and its arguments, as a list, at most 64 arguments. `{prompt}` and `{prompt_file}` as whole arguments become the prompt or the path of a file that holds it |
 | `resume` | No | The command that picks the agent's last session back up after `tess serve` restarts. It cannot use `{prompt}` or `{prompt_file}` |
 
 See [Agents](/docs/agents/) for more.

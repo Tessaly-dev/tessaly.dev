@@ -54,7 +54,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends nodejs npm \
 USER tess
 ```
 
-Then add the agent to `/data/config.toml`, as in [Agents](/docs/agents/).
+Then add the agent on the Settings tab, as in [Agents](/docs/agents/). Tessaly finds the CLI on the container's `PATH`.
 
 Sign the agent and gh in inside the container, so their credentials stay there:
 
