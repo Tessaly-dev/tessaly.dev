@@ -1,7 +1,9 @@
 ---
-// The landing page at tessaly.dev. It lists only features that exist on
-// main in Tessaly-dev/tessaly today. When a feature lands or changes, update
-// this page together with the docs under src/content/docs/docs/.
+// The landing page at tessaly.dev. Features without `soon` work on main in
+// Tessaly-dev/tessaly today. Features with `soon: true` are planned for v1.0
+// and show as "Coming soon" cards, with no dates and no links to the docs.
+// When a feature lands, drop its `soon` flag in the same pull request that
+// adds its docs under src/content/docs/docs/.
 import { getImage } from 'astro:assets';
 import logoLight from '../assets/squad-light.svg?url';
 import logoDark from '../assets/squad-dark.svg?url';
@@ -53,6 +55,42 @@ const features = [
     title: 'Pull requests and checks',
     body: 'Open a GitHub pull request through your own gh sign-in and follow its CI checks on the workspace. Tessaly stores no GitHub token.',
     icon: 'pr',
+  },
+  {
+    title: 'Review from your phone',
+    body: 'A phone-sized UI and push notifications when an agent needs you.',
+    icon: 'phone',
+    soon: true,
+  },
+  {
+    title: 'Agents that speak ACP',
+    body: 'Connect agents through the Agent Client Protocol, next to the agent CLIs you run today.',
+    icon: 'plug',
+    soon: true,
+  },
+  {
+    title: 'Issues from your tracker',
+    body: 'Start tasks from GitHub, Linear, GitLab, Jira or Bitbucket issues.',
+    icon: 'import',
+    soon: true,
+  },
+  {
+    title: 'GitLab and Bitbucket',
+    body: 'Open merge and pull requests on GitLab and Bitbucket, with their check status.',
+    icon: 'pr',
+    soon: true,
+  },
+  {
+    title: 'Merge conflict help',
+    body: 'Spot conflicts between workspaces and get help resolving them.',
+    icon: 'merge',
+    soon: true,
+  },
+  {
+    title: 'Extensions',
+    body: 'Hooks, agent adapters, MCP passthrough and a local API. Signed, with declared permissions.',
+    icon: 'puzzle',
+    soon: true,
   },
 ];
 
@@ -163,12 +201,13 @@ const security = [
         <div class="wrap stack">
           <div class="intro">
             <h2>Built for running many agents at once</h2>
-            <p>Every task gets a branch and a worktree. You decide what lands.</p>
+            <p>Every task gets a branch and a worktree. You decide what lands. Cards marked Coming soon are planned for v1.0 and do not work yet.</p>
           </div>
           <ul class="grid" role="list">
             {
               features.map((f) => (
-                <li class="card">
+                <li class:list={['card', { soon: f.soon }]}>
+                  {f.soon && <span class="soon-tag">Coming soon</span>}
                   <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     {f.icon === 'branch' && <Fragment set:html='<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5a6 6 0 0 1-6 6H8.5"/>' />}
                     {f.icon === 'terminal' && <Fragment set:html='<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/>' />}
@@ -176,6 +215,11 @@ const security = [
                     {f.icon === 'resume' && <Fragment set:html='<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/><path d="M10 9l5 3-5 3z"/>' />}
                     {f.icon === 'diff' && <Fragment set:html='<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7v6M9 10h6M9 17h6"/>' />}
                     {f.icon === 'pr' && <Fragment set:html='<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 8.5v7M18 15.5V10a3 3 0 0 0-3-3h-4"/><path d="M13 5l-2 2 2 2"/>' />}
+                    {f.icon === 'phone' && <Fragment set:html='<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>' />}
+                    {f.icon === 'plug' && <Fragment set:html='<path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/>' />}
+                    {f.icon === 'import' && <Fragment set:html='<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>' />}
+                    {f.icon === 'merge' && <Fragment set:html='<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M6 8.5v7M8 7.5a8 8 0 0 0 7.5 4.5"/>' />}
+                    {f.icon === 'puzzle' && <Fragment set:html='<path d="M10 3h4v3a2 2 0 1 0 4 0V3h3v7h-3a2 2 0 1 0 0 4h3v7h-7v-3a2 2 0 1 0-4 0v3H3v-7h3a2 2 0 1 0 0-4H3V3z"/>' />}
                   </svg>
                   <h3>{f.title}</h3>
                   <p>{f.body}</p>
@@ -280,6 +324,9 @@ const security = [
         --ink-fg: #f0eee9;
         --ink-muted: #c9cbcf;
         --amber: #f5b544;
+        --line-strong: #c9c3b7;
+        --accent-soft: #f7e4cf;
+        --accent-text: #8a3f07;
         --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
         color-scheme: light dark;
       }
@@ -293,6 +340,9 @@ const security = [
           --accent: #f5b544;
           --accent-hover: #fcd38a;
           --on-accent: #121417;
+          --line-strong: #454a51;
+          --accent-soft: #3a2c14;
+          --accent-text: #f5b544;
           --ink: #0b0c0e;
           --ink-2: #181b1f;
         }
@@ -369,6 +419,13 @@ const security = [
       .card svg { color: var(--accent); }
       .card h3 { font-size: 19px; }
       .card p { font-size: 15px; color: var(--muted); }
+      .card { position: relative; }
+      .card.soon { background: transparent; border: 1.5px dashed var(--line-strong); }
+      .card.soon svg { color: var(--muted); }
+      .soon-tag {
+        position: absolute; top: 20px; right: 20px; font-size: 12px; font-weight: 600; letter-spacing: 0.02em;
+        padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-text);
+      }
       .more { font-weight: 600; align-self: flex-start; }
 
       .split { display: flex; flex-wrap: wrap; gap: 48px; padding-top: 80px; padding-bottom: 80px; }
