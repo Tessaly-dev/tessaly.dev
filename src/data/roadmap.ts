@@ -47,7 +47,11 @@ export const lanes: RoadmapLane[] = [
       { title: 'Issue import', body: 'Start tasks from GitHub, Linear, GitLab, Jira or Bitbucket issues.' },
       { title: 'GitLab and Bitbucket', body: 'Open merge and pull requests on GitLab and Bitbucket, with their check status.' },
       { title: 'Merge conflict help', body: 'Spot conflicts between workspaces and get help resolving them.' },
-      { title: 'Extensions', body: 'Hooks, agent adapters, MCP passthrough and a local API. Signed, with declared permissions.' },
+      { title: 'Shared memory for agents', body: 'Agents share notes through a local memory of Markdown files and SQLite, served over MCP. Nothing leaves your machine.' },
+      { title: 'MCP passthrough', body: 'Give agents in a workspace the MCP servers you already use.' },
+      { title: 'Local API and hooks', body: 'Script Tessaly through a local API, and run your own commands when a workspace or agent changes state.' },
+      { title: 'Build your own extensions', body: 'Write extensions that run as separate processes. Each one ships as a signed release with a manifest that declares its permissions.' },
+      { title: 'Extension registry', body: 'Submit an extension by pull request to the registry. Browse it at tessaly.dev/extensions, and install from Tessaly after a passkey check.' },
     ],
   },
   {
