@@ -51,3 +51,20 @@ node scripts/capture-screenshots.cjs ../tessaly/bin/tess
 - There is one docs version until v1.0.
 
 Every commit needs a DCO sign-off: `git commit -s`.
+
+## Hosting
+
+The site runs on Cloudflare Workers as static assets only: no adapter, no server code and no bindings. [`wrangler.jsonc`](wrangler.jsonc) names the Worker `tessaly-dev` and serves `dist/`. Security headers, including the CSP, are in [`public/_headers`](public/_headers), and `pnpm e2e` checks that every page and the docs search run under them.
+
+Cloudflare Workers Builds settings:
+
+| Setting | Value |
+| --- | --- |
+| Build command | `pnpm run build` |
+| Deploy command | `pnpm exec wrangler deploy` |
+| Non-production branch deploy command | `npx wrangler preview` (needs the `previews` block in `wrangler.jsonc`) |
+| Root directory | `/` |
+| Worker name | `tessaly-dev` (must match `wrangler.jsonc`) |
+
+To check the config without deploying: `pnpm build && pnpm exec wrangler deploy --dry-run`.
+
