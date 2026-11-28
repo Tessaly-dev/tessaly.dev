@@ -9,12 +9,16 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@astrojs/starlight": "0.43.2",
     "astro": "7.4.13",
     "sharp": "0.35.5",
     "starlight-links-validator": "0.27.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
   }
 }
