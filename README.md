@@ -13,14 +13,28 @@ pnpm install --frozen-lockfile
 pnpm dev     # http://localhost:4321/docs/
 pnpm build   # builds dist/ and fails on any broken internal link
 pnpm exec playwright install chromium   # once
-pnpm e2e     # checks the built landing page in Chromium
+pnpm e2e     # checks the built landing and roadmap pages in Chromium
 ```
 
 Set `PW_CHROMIUM_PATH` to use a Chromium you already have instead of the download.
 
 ## The landing page
 
-The landing page is [`src/pages/index.astro`](src/pages/index.astro). Like the docs, it lists only features that work on `main` of the main repo today. No roadmap or planned features. Update it in the same pull request as the docs when a feature lands or changes.
+The landing page is [`src/pages/index.astro`](src/pages/index.astro). Its feature cards without `soon` work on `main` of the main repo today. Cards with `soon: true` show as Coming soon and link nowhere.
+
+## The roadmap page
+
+The roadmap at `tessaly.dev/roadmap/` is [`src/pages/roadmap.astro`](src/pages/roadmap.astro), and its list lives in [`src/data/roadmap.ts`](src/data/roadmap.ts). It has no dates. Only items under "today" link to the docs.
+
+## Keep the site in step with the app
+
+When a feature lands or changes on `main` of the main repo, one pull request here does all of this:
+
+1. Add or update its docs page under `src/content/docs/docs/`.
+2. On the landing page, drop the card's `soon` flag or add a card.
+3. In `src/data/roadmap.ts`, move the item to "today" with a link to its docs page.
+
+The marketing pages share their header, footer and styles through [`src/layouts/Site.astro`](src/layouts/Site.astro) and [`src/styles/site.css`](src/styles/site.css).
 
 The screenshots in [`src/assets/screenshots/`](src/assets/screenshots/) are real captures of the UI. To refresh them, build `tess` in the main repo, then run:
 

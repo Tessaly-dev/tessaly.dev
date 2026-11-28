@@ -22,7 +22,7 @@ jobs:
         run: |
           pnpm install --frozen-lockfile
           pnpm build
-      - name: Test the landing page
+      - name: Test the landing and roadmap pages
         run: |
           pnpm exec playwright install --with-deps chromium
           pnpm e2e
