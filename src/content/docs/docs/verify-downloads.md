@@ -43,3 +43,15 @@ cosign verify ghcr.io/tessaly-dev/tessaly:v0.1.0 \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 gh attestation verify oci://ghcr.io/tessaly-dev/tessaly:v0.1.0 --repo Tessaly-dev/tessaly
 ```
+
+## Nightly builds
+
+Nightly builds are signed by the nightly workflow on `main`, not by the release workflow, so they pass only with their own identity:
+
+```sh
+cosign verify ghcr.io/tessaly-dev/tessaly:nightly \
+  --certificate-identity https://github.com/Tessaly-dev/tessaly/.github/workflows/nightly.yml@refs/heads/main \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
+
+A release check never accepts a nightly signature, so a nightly cannot pass for a release.
