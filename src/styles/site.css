@@ -173,3 +173,22 @@ code { font-family: var(--mono); }
 .ask-col h2 { font-size: clamp(26px, 4vw, 32px); }
 .ask-col p { font-size: 17px; color: var(--muted); max-width: 60ch; }
 .ask-col .mail { font-size: 15px; }
+
+/* Changelog page */
+.releases { display: flex; flex-direction: column; gap: 56px; padding-bottom: 80px; }
+.release { display: flex; flex-direction: column; gap: 24px; }
+.release-head { display: flex; flex-direction: column; gap: 8px; padding-bottom: 16px; border-bottom: 2px solid var(--accent); }
+.release-head h2 { font-size: clamp(26px, 4vw, 32px); font-family: var(--mono); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.release-head .tag {
+  font-family: inherit; font-size: 13px; font-weight: 600; letter-spacing: 0; padding: 2px 10px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent-text);
+}
+.release-head .meta { font-size: 14px; color: var(--muted); }
+.release-head .summary { font-size: 17px; color: var(--muted); max-width: 65ch; }
+.group { display: flex; flex-direction: column; gap: 12px; }
+.group h3 { font-size: 20px; }
+.group ul {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px;
+}
+.group h4 { margin: 0; font-size: 16px; }

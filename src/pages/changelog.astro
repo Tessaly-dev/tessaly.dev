@@ -1,0 +1,70 @@
+---
+// The changelog page. Its content lives in src/data/changelog.ts.
+import Site from '../layouts/Site.astro';
+import { releases } from '../data/changelog';
+
+const repo = 'https://github.com/tessaly-dev/tessaly';
+const description = 'New features and fixes in each Tessaly release.';
+const formatDate = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+
+<Site title="Changelog · Tessaly" description={description} path="/changelog/">
+  <section class="wrap rm-hero">
+    <p class="eyebrow">Changelog</p>
+    <h1>What’s new in Tessaly</h1>
+    <p class="lead">
+      New features and fixes in each release. For every pull request that went in, see the{' '}
+      <a href={`${repo}/releases`}>release notes on GitHub</a>.
+    </p>
+  </section>
+
+  <section class="wrap releases" aria-label="Releases">
+    {
+      releases.map((release) => (
+        <article class="release" id={release.version} aria-labelledby={`${release.version}-title`}>
+          <header class="release-head">
+            <h2 id={`${release.version}-title`}>
+              {release.version}
+              {release.prerelease && <span class="tag">Pre-release</span>}
+            </h2>
+            <p class="meta">
+              <time datetime={release.date}>{formatDate(release.date)}</time>
+              <span aria-hidden="true"> · </span>
+              <a href={`${repo}/releases/tag/${release.version}`}>Release notes and downloads</a>
+            </p>
+            <p class="summary">{release.summary}</p>
+          </header>
+          {release.features.length > 0 && (
+            <section class="group">
+              <h3>New features</h3>
+              <ul role="list">
+                {release.features.map((item) => (
+                  <li class="item">
+                    <h4>{item.title}</h4>
+                    <p>{item.body}</p>
+                    {item.docs && <a href={item.docs}>Read the docs<span class="sr"> for {item.title}</span></a>}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          {release.fixes.length > 0 && (
+            <section class="group">
+              <h3>Fixes</h3>
+              <ul role="list">
+                {release.fixes.map((item) => (
+                  <li class="item">
+                    <h4>{item.title}</h4>
+                    <p>{item.body}</p>
+                    {item.docs && <a href={item.docs}>Read the docs<span class="sr"> for {item.title}</span></a>}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </article>
+      ))
+    }
+  </section>
+</Site>
