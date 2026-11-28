@@ -10,5 +10,8 @@
     "directory": "./dist",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
-  }
+  },
+  // Pull request builds run "wrangler preview", which needs this block.
+  // Previews use the settings above, so it stays empty.
+  "previews": {}
 }

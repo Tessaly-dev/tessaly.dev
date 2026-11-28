@@ -62,6 +62,7 @@ Cloudflare Workers Builds settings:
 | --- | --- |
 | Build command | `pnpm run build` |
 | Deploy command | `pnpm exec wrangler deploy` |
+| Non-production branch deploy command | `npx wrangler preview` (needs the `previews` block in `wrangler.jsonc`) |
 | Root directory | `/` |
 | Worker name | `tessaly-dev` (must match `wrangler.jsonc`) |
 
