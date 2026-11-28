@@ -51,7 +51,7 @@ How Tessaly checks for new versions. Leave it out to check once a day on the sta
 | Key | Default | What it does |
 | --- | --- | --- |
 | `check` | `true` | `false` stops every check, and the switch in Settings cannot turn it back on |
-| `channel` | `"stable"` | `"stable"` or `"beta"` |
+| `channel` | `"stable"` | `"stable"`, `"beta"` or `"nightly"` |
 
 ### [agents.\<name\>]
 

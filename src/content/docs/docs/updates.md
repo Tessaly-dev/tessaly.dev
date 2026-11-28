@@ -11,7 +11,7 @@ When a new version of Tessaly is out, a notice shows above the tabs:
 
 ## What Tessaly sends
 
-Once a day, `tess serve` reads the public list of Tessaly releases on GitHub. The request carries no version, no ID, no cookie and no token, so GitHub learns only what any visit to a public page tells it: your IP address. Your browser never talks to GitHub for this.
+Once a day, `tess serve` reads the public list of Tessaly releases on GitHub, or on the nightly channel, the commit of the latest nightly build. The request carries no version, no ID, no cookie and no token, so GitHub learns only what any visit to a public page tells it: your IP address. Your browser never talks to GitHub for this.
 
 If the machine is offline or GitHub does not answer, nothing shows and nothing breaks. Tessaly tries again the next day, or when `tess serve` restarts.
 
@@ -32,12 +32,13 @@ The switch in Settings then shows off and locked.
 
 ## Pick a channel
 
-Tessaly has two channels:
+Tessaly has three channels:
 
 - **stable**, the default: the newest release of the previous minor version, such as 0.2.x while 0.3 is the newest.
 - **beta**: the newest release of all, such as 0.3.x.
+- **nightly**: the latest build of `main`, made each night it changes. The notice shows the build's short commit and links to the [nightly release](https://github.com/Tessaly-dev/tessaly/releases/tag/nightly) instead of the changelog. Nightly builds are untested between releases.
 
-Release candidates, such as `v0.3.0-rc.1`, never show in either channel. To get the beta notice, set:
+Release candidates, such as `v0.3.0-rc.1`, never show in any channel. To pick beta or nightly, set:
 
 ```toml
 [updates]
