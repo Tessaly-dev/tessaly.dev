@@ -32,7 +32,7 @@ export const lanes: RoadmapLane[] = [
       { title: 'Diff review', body: 'Read every change a workspace made against its base before you ship it.', docs: '/docs/workspaces/#review-changes' },
       { title: 'GitHub pull requests and checks', body: 'Open a pull request through your own gh sign-in and follow its CI checks.', docs: '/docs/pull-requests/' },
       { title: 'Passkeys', body: 'Sign in with a passkey, with a login token as the fallback and tess auth reset on the host.', docs: '/docs/sign-in/' },
-      { title: 'Remote access', body: 'Reach Tessaly over an SSH tunnel, a VPN or your own HTTPS reverse proxy.', docs: '/docs/remote-access/' },
+      { title: 'Remote access', body: 'Reach Tessaly over an SSH tunnel, Tailscale, Cloudflare Tunnel, ngrok or your own HTTPS reverse proxy.', docs: '/docs/remote-access/' },
       { title: 'Signed builds', body: 'The release pipeline signs with cosign and attaches an SBOM and build provenance.', docs: '/docs/verify-downloads/' },
     ],
   },
