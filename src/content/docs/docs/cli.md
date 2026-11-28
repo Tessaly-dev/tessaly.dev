@@ -1,6 +1,7 @@
 ---
 title: CLI
 description: The tess commands and their flags.
+since: v0.1.0
 ---
 
 ## tess serve

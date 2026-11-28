@@ -1,6 +1,7 @@
 ---
 title: SSH tunnel
 description: Reach Tessaly on another machine through SSH, with passkeys and nothing to set up on the host.
+since: v0.1.0
 ---
 
 An SSH tunnel forwards a port on your device to Tessaly on the host. Your browser opens `localhost`, so passkeys work, and nothing changes on the host. You need SSH access to the host.
