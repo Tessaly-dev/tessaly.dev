@@ -25,7 +25,7 @@ export const lanes: RoadmapLane[] = [
     note: 'On main now. Build from source until the first release.',
     items: [
       { title: 'A worktree for every task', body: 'Each workspace gets its own tess/<name> branch and git worktree.', docs: '/docs/workspaces/' },
-      { title: 'Any agent CLI', body: 'List the agent CLIs you already use in config.toml and start them in a workspace.', docs: '/docs/agents/' },
+      { title: 'Any agent CLI', body: 'Set up the agent CLIs you already use on the Settings tab, with installed ones a click away, and start them in a workspace.', docs: '/docs/agents/' },
       { title: 'Live terminal', body: 'Watch each agent work in your browser and type into its terminal.', docs: '/docs/agents/#use-the-live-terminal' },
       { title: 'Home and Board', body: 'Home lists what needs you first. The Board shows every task in a column for its stage.', docs: '/docs/home-and-board/' },
       { title: 'Resume after a restart', body: 'Agents cut off by a restart wait for you on Home and pick up with one click.', docs: '/docs/agents/#resume-after-a-restart' },

@@ -7,35 +7,73 @@ since: v0.1.0
 import Screenshot from '../../../components/Screenshot.astro';
 
 
-Tessaly runs any agent CLI you list in its config file. It starts the agent in a workspace's worktree, under a terminal, and shows that terminal in your browser.
+Tessaly runs the agent CLIs you set up, such as Claude Code, Codex or Aider. It starts the agent in a workspace's worktree, under a terminal, and shows that terminal in your browser.
 
 Tessaly does not read what the agent prints. It knows whether the agent runs, whether it has been quiet for a while, and how it ended.
 
 ## Set up an agent
 
-Add each agent to `~/.tessaly/config.toml`, then restart `tess serve`:
+Open the Settings tab. Agents you add there work at once. You do not edit a file or restart `tess serve`.
+
+<Screenshot name="agents" alt="The Agents section of the Settings tab, with Claude Code set up and Codex CLI found on this machine" />
+
+The agent CLI must be installed and signed in on the machine that runs `tess serve`, as the same user.
+
+### Add an installed CLI in one click
+
+Under Found on this machine, Tessaly lists the agent CLIs it finds on the `PATH` of `tess serve`: Claude Code, Codex CLI, Gemini CLI, opencode and Aider. Select Add next to one. Tessaly fills in a command that starts it with your prompt, and a resume command where the CLI has one. Select Edit to change either.
+
+Tessaly only looks for the programs. It does not run them to find them.
+
+### Add any other agent
+
+Fill in the Add an agent form:
+
+- Name: lower-case letters, digits and dashes, up to 32 characters.
+- Command: the program and its arguments, one argument per line. Tessaly does not run it through a shell, so `|`, `&&` and `$VAR` have no special meaning, and an argument with spaces needs no quotes.
+- Resume command: optional. The command that picks the agent's last session back up. See [Resume after a restart](#resume-after-a-restart).
+
+Two lines have a special meaning:
+
+- A line that is exactly `{prompt}` becomes the prompt you type, as one argument.
+- A line that is exactly `{prompt_file}` becomes the path of a file that holds the prompt. Use it when the CLI can read its task from a file. Other users on the machine can see arguments in `ps`, but not the file. Tessaly deletes the file when the agent exits.
+
+The resume command cannot use `{prompt}` or `{prompt_file}`.
+
+For example, this runs Aider with the prompt in a file:
+
+```text
+aider
+--message-file
+{prompt_file}
+```
+
+The program on the first line must be on the `PATH` of `tess serve`, or an absolute path such as `/opt/tools/my-agent`. Tessaly checks this when you save, so a typo shows at once.
+
+### Your passkey protects agent changes
+
+An agent is a command Tessaly runs on your machine. Once you have a [passkey](/docs/sign-in/), adding, changing or removing an agent asks you to confirm with it, unless you used it in the last 5 minutes. Someone who got hold of a signed-in browser, or of the login token, cannot add a command of their own.
+
+### Change or remove an agent
+
+Select Edit next to an agent to change its command or resume command. You cannot rename an agent. Add a new one and remove the old one instead.
+
+Select Remove to delete it. A running agent keeps running.
+
+### Set up agents in config.toml
+
+You can also list agents in `~/.tessaly/config.toml`, for example to keep them in your dotfiles:
 
 ```toml
 [agents.claude]
 command = ["claude", "{prompt}"]
 resume = ["claude", "--continue"]
 
-[agents.aider]
-command = ["aider", "--message-file", "{prompt_file}"]
-
 [agents.shell]
 command = ["bash"]
 ```
 
-- `command` is the program and its arguments, as a list. Tessaly does not run it through a shell, so `|`, `&&` and `$VAR` have no special meaning.
-- An argument that is exactly `{prompt}` becomes the prompt you type, as one argument.
-- An argument that is exactly `{prompt_file}` becomes the path of a file that holds the prompt. Use it when the CLI can read its task from a file. Other users on the machine can see arguments in `ps`, but not the file. Tessaly deletes the file when the agent exits.
-- `resume` is optional. It is the command that picks the agent's last session back up. It cannot use `{prompt}` or `{prompt_file}`. See [Resume after a restart](#resume-after-a-restart).
-- Agent names use lower-case letters, digits and dashes, up to 32 characters.
-
-Tessaly refuses to start if other users can write the config file. Fix that with `chmod go-w ~/.tessaly/config.toml`.
-
-The agent CLI must be installed and signed in on the machine that runs `tess serve`, as the same user. See [Configuration](/docs/configuration/) for every setting.
+`command` and `resume` take the same arguments as the form, as a list. Restart `tess serve` after you change the file. These agents show on the Settings tab as "Set in config.toml", and you change them only in the file. See [Configuration](/docs/configuration/#agentsname).
 
 ## Run an agent
 

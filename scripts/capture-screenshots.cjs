@@ -14,8 +14,9 @@ if (!bin) { console.error('Usage: node scripts/capture-screenshots.cjs <path to 
 const out = path.resolve(__dirname, '../src/assets/screenshots');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// The temp folder name is random, so screenshots show this path instead.
+// The temp folder name is random, so screenshots show these paths instead.
 const SHOWN_ROOT = '/home/you/code';
+const SHOWN_BIN = '/usr/local/bin';
 
 function write(file, text, mode = 0o644) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -63,6 +64,8 @@ echo "Task: $1"; i=0; while true; do i=$((i+1)); echo "Checking package $i of 84
 
   // A fake gh: "opens" a pull request and reports three checks.
   const fakeBin = path.join(root, 'bin');
+  // Fake claude and codex, so Settings lists them as found on this machine.
+  for (const cli of ['claude', 'codex']) write(path.join(fakeBin, cli), '#!/bin/sh\necho "$1"\nexec cat\n', 0o755);
   write(path.join(fakeBin, 'gh'), `#!/bin/sh
 case "$1 $2" in
   "pr create") cat >/dev/null; echo "https://github.com/demo/web-app/pull/42" ;;
@@ -113,11 +116,13 @@ export async function login(user: string, next: string) {
     // pixels of it, or one element with a margin around it.
     const shot = async (name, { el, height } = {}) => {
       await page.mouse.move(0, 0);
-      await page.evaluate(([from, to]) => {
-        const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-        for (let n = w.nextNode(); n; n = w.nextNode()) if (n.nodeValue.includes(from)) n.nodeValue = n.nodeValue.split(from).join(to);
-        for (const i of document.querySelectorAll('input')) if (i.value.includes(from)) i.value = i.value.split(from).join(to);
-      }, [code, SHOWN_ROOT]);
+      await page.evaluate((pairs) => {
+        for (const [from, to] of pairs) {
+          const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          for (let n = w.nextNode(); n; n = w.nextNode()) if (n.nodeValue.includes(from)) n.nodeValue = n.nodeValue.split(from).join(to);
+          for (const i of document.querySelectorAll('input')) if (i.value.includes(from)) i.value = i.value.split(from).join(to);
+        }
+      }, [[code, SHOWN_ROOT], [fakeBin, SHOWN_BIN], [root, '/home/you']]);
       for (const scheme of ['light', 'dark']) {
         await page.emulateMedia({ colorScheme: scheme });
         await sleep(400);
@@ -146,6 +151,13 @@ export async function login(user: string, next: string) {
     await page.getByRole('tab', { name: 'Passkeys' }).click();
     await page.getByRole('heading', { name: 'Passkeys' }).waitFor();
     await shot('passkeys', { height: 520 });
+
+    // Settings: add claude in one click, so codex still shows as found.
+    await page.getByRole('tab', { name: 'Settings' }).click();
+    const agents = page.getByRole('region', { name: 'Agents' });
+    await agents.getByRole('button', { name: 'Add Claude Code' }).click();
+    await agents.getByRole('list', { name: 'Agents' }).getByText('claude', { exact: true }).waitFor();
+    await shot('agents', { el: agents });
 
     await page.getByRole('tab', { name: 'Repositories' }).click();
     await page.getByLabel('Repository folder').fill(repo);
