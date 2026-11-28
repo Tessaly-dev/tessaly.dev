@@ -30,7 +30,7 @@ The roadmap at `tessaly.dev/roadmap/` is [`src/pages/roadmap.astro`](src/pages/r
 
 When a feature lands or changes on `main` of the main repo, one pull request here does all of this:
 
-1. Add or update its docs page under `src/content/docs/docs/`.
+1. Add or update its docs page under `src/content/docs/docs/`, with `since` set to the next release (see [Writing the docs](#writing-the-docs)).
 2. On the landing page, drop the card's `soon` flag or add a card.
 3. In `src/data/roadmap.ts`, move the item to "today" with a link to its docs page.
 4. If the feature changes what the UI shows, rerun the screenshot script (see below), add a capture for any new screen to it, and check the PNGs in the diff before you commit.
@@ -64,6 +64,17 @@ import Screenshot from '../../../components/Screenshot.astro';
 - Use plain, short sentences and address the reader as "you".
 - Link between pages with the full path and a trailing slash, such as `/docs/sign-in/`.
 - There is one docs version until v1.0.
+- Every feature page sets `since` in its frontmatter to the first release that has the feature. The page shows "Available since v0.2.0" under its title, linked to the changelog. A new page gets the version of the next release. Only pages that describe no one feature, the introduction and troubleshooting, leave it out. `pnpm e2e` fails when a feature page has no `since`.
+
+  ```md
+  ---
+  title: Updates
+  description: How Tessaly tells you a new version is out.
+  since: v0.2.0
+  ---
+  ```
+
+- When a release adds an option or a section to an existing page, write "Added in v0.2.0." at the start of that section. Leave the page's `since` as it is.
 
 Every commit needs a DCO sign-off: `git commit -s`.
 

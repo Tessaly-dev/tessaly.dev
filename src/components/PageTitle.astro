@@ -1,0 +1,25 @@
+---
+// Starlight's page title, plus an "Available since" note when the page's
+// frontmatter sets `since`. Set in astro.config.mjs as the PageTitle override.
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+
+const { since } = Astro.locals.starlightRoute.entry.data;
+---
+
+<Default />
+{since && (
+  <p class="since">
+    Available since <a href="/changelog/">{since}</a>
+  </p>
+)}
+
+<style>
+  .since {
+    margin-top: 0.5rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+  .since a {
+    color: var(--sl-color-text-accent);
+  }
+</style>

@@ -23,6 +23,10 @@ export default defineConfig({
         { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
       ],
       customCss: ['./src/styles/theme.css'],
+      components: {
+        // Adds the "Available since" note from a page's `since` field.
+        PageTitle: './src/components/PageTitle.astro',
+      },
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/tessaly-dev/tessaly' },
       ],

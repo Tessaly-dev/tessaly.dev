@@ -1,6 +1,7 @@
 ---
 title: Configuration
 description: Every setting in config.toml, the data folder and its files.
+since: v0.1.0
 ---
 
 ## The data folder

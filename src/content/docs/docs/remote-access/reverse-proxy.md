@@ -1,6 +1,7 @@
 ---
 title: Reverse proxy
 description: Put Caddy, nginx or Traefik with a TLS certificate in front of Tessaly.
+since: v0.1.0
 ---
 
 A reverse proxy gives Tessaly an `https://` address on your own domain, such as `https://tess.example.com`. Passkeys work there, and the proxy handles the certificate.

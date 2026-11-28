@@ -1,6 +1,7 @@
 ---
 title: Updates
 description: See when a new version of Tessaly is out, pick a channel, or turn the check off.
+since: v0.1.0
 ---
 
 When a new version of Tessaly is out, a notice shows above the tabs:

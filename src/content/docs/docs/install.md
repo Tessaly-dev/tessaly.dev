@@ -1,6 +1,7 @@
 ---
 title: Install
 description: Install tess with Homebrew, the install script, Docker or from source.
+since: v0.1.0
 ---
 
 :::caution[No release yet]

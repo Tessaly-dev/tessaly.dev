@@ -1,6 +1,7 @@
 ---
 title: Docker
 description: Run tess in a container, add your agents and reach it safely.
+since: v0.1.0
 ---
 
 :::caution[No release yet]
