@@ -52,6 +52,9 @@ export const lanes: RoadmapLane[] = [
       { title: 'Local API and hooks', body: 'Script Tessaly through a local API, and run your own commands when a workspace or agent changes state.' },
       { title: 'Build your own extensions', body: 'Write extensions that run as separate processes. Each one ships as a signed release with a manifest that declares its permissions.' },
       { title: 'Extension registry', body: 'Submit an extension by pull request to the registry. Browse it at tessaly.dev/extensions, and install from Tessaly after a passkey check.' },
+      { title: 'Act on review comments', body: 'Send review comments on a pull request back to the agent in its workspace. Turn on automatic checks and Tessaly picks up new comments for you.' },
+      { title: 'Start work from a label', body: 'Pick a label in Tessaly. Issues that get it start a workspace on their own.' },
+      { title: 'Usage and budgets', body: 'See how long agents ran, and the tokens they used where the agent reports them. Set a daily limit.' },
     ],
   },
   {
@@ -62,6 +65,10 @@ export const lanes: RoadmapLane[] = [
       { title: 'Previews', body: 'See the app your agent is building, from inside Tessaly. Previews go through Tessaly’s own address, so no workspace needs a port of its own.' },
       { title: 'Containers', body: 'Run an agent inside a container instead of on the host.' },
       { title: 'Multi-repo workspaces', body: 'Let one task change more than one repository.' },
+      { title: 'Repo secrets', body: 'Give agents the environment variables a repository needs, stored in your OS keychain instead of a plain file.' },
+      { title: 'External secrets', body: 'A new extension type that loads secrets from Azure Key Vault, HashiCorp Vault and other stores.' },
+      { title: 'Schedules and webhooks', body: 'Start a task on a schedule, or from a webhook through the local API.' },
+      { title: 'Agents check their previews', body: 'Let an agent open its own preview in a browser and check the change it made.' },
     ],
   },
   {
@@ -70,6 +77,7 @@ export const lanes: RoadmapLane[] = [
     note: 'On the list, not scheduled.',
     items: [
       { title: 'Native Windows', body: 'Run Tessaly on Windows without WSL2. Today, use WSL2 or Docker.' },
+      { title: 'Start tasks from Slack', body: 'Mention Tessaly in Slack to start a task, with no open port on your machine.' },
     ],
   },
 ];
