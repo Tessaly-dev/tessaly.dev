@@ -1,0 +1,67 @@
+---
+// A simple start page until the full landing page lands. The docs live
+// under /docs/.
+import logoLight from '../assets/squad-light.svg?url';
+import logoDark from '../assets/squad-dark.svg?url';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tessaly</title>
+    <meta name="description" content="Run many coding agents in parallel, on your own machine." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <style>
+      :root {
+        --bg: #f0eee9;
+        --fg: #121417;
+        --accent: #b4530a;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121417;
+          --fg: #f0eee9;
+          --accent: #f5b544;
+        }
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: system-ui, sans-serif;
+        text-align: center;
+        padding: 0 16px;
+      }
+      img { width: 160px; height: 160px; }
+      .dark { display: none; }
+      @media (prefers-color-scheme: dark) {
+        .light { display: none; }
+        .dark { display: inline; }
+      }
+      h1 { margin: 0.5rem 0 0; font-size: 2.5rem; }
+      p { font-size: 1.15rem; max-width: 32rem; }
+      nav { display: flex; gap: 1.5rem; justify-content: center; }
+      a { color: var(--accent); font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img class="light" src={logoLight} alt="Tessaly logo: four agents fitting together into a T" />
+      <img class="dark" src={logoDark} alt="Tessaly logo: four agents fitting together into a T" />
+      <h1>Tessaly</h1>
+      <p>Run many coding agents in parallel, on your own machine.</p>
+      <nav>
+        <a href="/docs/">Docs</a>
+        <a href="https://github.com/tessaly-dev/tessaly">GitHub</a>
+      </nav>
+    </main>
+  </body>
+</html>
