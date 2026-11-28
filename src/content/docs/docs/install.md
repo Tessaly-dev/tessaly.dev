@@ -14,6 +14,8 @@ Tessaly has two release channels:
 - **Stable** is the default. It gets bug fixes and moves to the next minor version a week after that version comes out.
 - **Beta** has the newest minor version, with new features every week. Fixes reach it every day.
 
+- **Nightly** is last night's build of the newest code. It is signed, but it is not reviewed as a release and may be broken. Use it to try changes early, not for daily work. It is available from the install script and Docker.
+
 Each minor version gets fixes for two weeks, first on beta and then on stable. Pick a channel when you install, as below.
 
 ## Homebrew
@@ -41,7 +43,7 @@ You can set these before `sh`:
 
 | Variable | What it does |
 | --- | --- |
-| `TESS_CHANNEL` | `stable` (the default) or `beta` |
+| `TESS_CHANNEL` | `stable` (the default), `beta` or `nightly` |
 | `TESS_VERSION` | Install this version, such as `v0.1.0`, instead of the newest on your channel |
 | `TESS_INSTALL_DIR` | Install into this folder instead of `~/.local/bin` |
 | `TESS_REQUIRE_SIGNATURE=1` | Stop if cosign is missing |
@@ -58,7 +60,7 @@ docker run -d --name tess \
   ghcr.io/tessaly-dev/tessaly:stable
 ```
 
-Use `:beta` for the beta channel. See [Docker](/docs/docker/) for ports, volumes and adding your agents.
+Use `:beta` for the beta channel, or `:nightly` for the nightly build. See [Docker](/docs/docker/) for ports, volumes and adding your agents.
 
 ## Build from source
 

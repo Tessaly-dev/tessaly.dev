@@ -7,7 +7,7 @@ description: Run tess in a container, add your agents and reach it safely.
 Each release will push a `tess` image for linux/amd64 and linux/arm64 to `ghcr.io/tessaly-dev/tessaly`. There is no release yet, so the image is not published.
 :::
 
-Tags are the version, such as `v0.1.0`, `stable` and `latest` for the stable channel, and `beta` for the beta channel. See [Choose a channel](/docs/install/#choose-a-channel).
+Tags are the version, such as `v0.1.0`, `stable` and `latest` for the stable channel, `beta` for the beta channel, and `nightly` for last night's build, which may be broken. See [Choose a channel](/docs/install/#choose-a-channel).
 
 ## Run it
 
