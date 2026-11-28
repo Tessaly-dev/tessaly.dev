@@ -1,0 +1,71 @@
+// The roadmap at tessaly.dev/roadmap/. No dates, on purpose.
+//
+// "today" lists features that work on main in Tessaly-dev/tessaly. When a
+// planned feature lands, move it to "today" in the same pull request that adds
+// its docs, and drop its `soon` flag on the landing page (src/pages/index.astro).
+
+export interface RoadmapItem {
+  title: string;
+  body: string;
+  // A docs page, only for items in "today".
+  docs?: string;
+}
+
+export interface RoadmapLane {
+  id: 'today' | 'v1' | 'v1-1' | 'later';
+  title: string;
+  note: string;
+  items: RoadmapItem[];
+}
+
+export const lanes: RoadmapLane[] = [
+  {
+    id: 'today',
+    title: 'Works today',
+    note: 'On main now. Build from source until the first release.',
+    items: [
+      { title: 'A worktree for every task', body: 'Each workspace gets its own tess/<name> branch and git worktree.', docs: '/docs/workspaces/' },
+      { title: 'Any agent CLI', body: 'List the agent CLIs you already use in config.toml and start them in a workspace.', docs: '/docs/agents/' },
+      { title: 'Live terminal', body: 'Watch each agent work in your browser and type into its terminal.', docs: '/docs/agents/#use-the-live-terminal' },
+      { title: 'Home and Board', body: 'Home lists what needs you first. The Board shows every task in a column for its stage.', docs: '/docs/home-and-board/' },
+      { title: 'Resume after a restart', body: 'Agents cut off by a restart wait for you on Home and pick up with one click.', docs: '/docs/agents/#resume-after-a-restart' },
+      { title: 'Diff review', body: 'Read every change a workspace made against its base before you ship it.', docs: '/docs/workspaces/#review-changes' },
+      { title: 'GitHub pull requests and checks', body: 'Open a pull request through your own gh sign-in and follow its CI checks.', docs: '/docs/pull-requests/' },
+      { title: 'Passkeys', body: 'Sign in with a passkey, with a login token as the fallback and tess auth reset on the host.', docs: '/docs/sign-in/' },
+      { title: 'Remote access', body: 'Reach Tessaly over an SSH tunnel, a VPN or your own HTTPS reverse proxy.', docs: '/docs/remote-access/' },
+      { title: 'Signed builds', body: 'The release pipeline signs with cosign and attaches an SBOM and build provenance.', docs: '/docs/verify-downloads/' },
+    ],
+  },
+  {
+    id: 'v1',
+    title: 'Planned for v1.0',
+    note: 'Before we call it 1.0.',
+    items: [
+      { title: 'Phone UI', body: 'Check on agents and review their work from a phone-sized screen.' },
+      { title: 'Push notifications', body: 'Get told when an agent needs you.' },
+      { title: 'Agents that speak ACP', body: 'Connect agents through the Agent Client Protocol, next to the agent CLIs you run today.' },
+      { title: 'Issue import', body: 'Start tasks from GitHub, Linear, GitLab, Jira or Bitbucket issues.' },
+      { title: 'GitLab and Bitbucket', body: 'Open merge and pull requests on GitLab and Bitbucket, with their check status.' },
+      { title: 'Merge conflict help', body: 'Spot conflicts between workspaces and get help resolving them.' },
+      { title: 'Extensions', body: 'Hooks, agent adapters, MCP passthrough and a local API. Signed, with declared permissions.' },
+    ],
+  },
+  {
+    id: 'v1-1',
+    title: 'Planned for v1.1',
+    note: 'After 1.0 ships.',
+    items: [
+      { title: 'Previews', body: 'See the app your agent is building, from inside Tessaly. Previews go through Tessaly’s own address, so no workspace needs a port of its own.' },
+      { title: 'Containers', body: 'Run an agent inside a container instead of on the host.' },
+      { title: 'Multi-repo workspaces', body: 'Let one task change more than one repository.' },
+    ],
+  },
+  {
+    id: 'later',
+    title: 'Later',
+    note: 'On the list, not scheduled.',
+    items: [
+      { title: 'Native Windows', body: 'Run Tessaly on Windows without WSL2. Today, use WSL2 or Docker.' },
+    ],
+  },
+];

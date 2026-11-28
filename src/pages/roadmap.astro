@@ -1,0 +1,77 @@
+---
+// The roadmap page. Its content lives in src/data/roadmap.ts.
+import Site from '../layouts/Site.astro';
+import { lanes } from '../data/roadmap';
+
+const repo = 'https://github.com/tessaly-dev/tessaly';
+const featureForm = `${repo}/issues/new?template=feature_request.yml`;
+const featureMail = 'feature@tessaly.dev';
+const description =
+  'What Tessaly does today and what we plan to build next, grouped by release. No dates. Request a feature or help build one.';
+---
+
+<Site title="Roadmap · Tessaly" description={description} path="/roadmap/">
+  <section class="wrap rm-hero">
+    <p class="eyebrow">Roadmap</p>
+    <h1>What Tessaly does today, and what comes next</h1>
+    <p class="lead">
+      Everything under Works today runs on main and has docs. The other columns show what we plan to build, grouped by
+      release. We don’t publish dates, and the order inside a column is not a promise.
+    </p>
+  </section>
+
+  <section class="wrap board" aria-label="Roadmap">
+    {
+      lanes.map((lane) => (
+        <section class={`lane lane-${lane.id}`} aria-labelledby={`lane-${lane.id}`}>
+          <div class="lane-head">
+            <h2 id={`lane-${lane.id}`}>
+              {lane.title} <span class="count">{lane.items.length}</span>
+            </h2>
+            <p>{lane.note}</p>
+          </div>
+          <ul role="list">
+            {lane.items.map((item) => (
+              <li class="item">
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+                {item.docs && <a href={item.docs}>Read the docs<span class="sr"> for {item.title}</span></a>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </section>
+
+  <section id="request" class="band">
+    <div class="wrap stack ask">
+      <div class="ask-col">
+        <h2>Request a feature</h2>
+        <p>
+          Open a feature request on GitHub and tell us the problem you want solved. If someone already asked, add a
+          thumbs-up to their issue so we know it matters to you.
+        </p>
+        <div class="actions">
+          <a class="button primary" href={featureForm}>Request a feature on GitHub</a>
+        </div>
+        <p class="mail">
+          No GitHub account? Email <a href={`mailto:${featureMail}`}>{featureMail}</a>.
+        </p>
+      </div>
+      <div class="ask-col" id="build">
+        <h2>Build a feature</h2>
+        <p>
+          Tessaly is open source under Apache-2.0, and pull requests are welcome. For anything bigger than a small fix,
+          open an issue first so we can agree on the approach before you write code.
+        </p>
+        <p>
+          The contributing guide covers dev setup, tests, docs and the DCO sign-off every commit needs.
+        </p>
+        <div class="actions">
+          <a class="button ghost" href={`${repo}/blob/main/CONTRIBUTING.md`}>Read the contributing guide</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Site>
