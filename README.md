@@ -12,6 +12,20 @@ You need Node 22 or newer and pnpm 10.
 pnpm install --frozen-lockfile
 pnpm dev     # http://localhost:4321/docs/
 pnpm build   # builds dist/ and fails on any broken internal link
+pnpm exec playwright install chromium   # once
+pnpm e2e     # checks the built landing page in Chromium
+```
+
+Set `PW_CHROMIUM_PATH` to use a Chromium you already have instead of the download.
+
+## The landing page
+
+The landing page is [`src/pages/index.astro`](src/pages/index.astro). Like the docs, it lists only features that work on `main` of the main repo today. No roadmap or planned features. Update it in the same pull request as the docs when a feature lands or changes.
+
+The screenshots in [`src/assets/screenshots/`](src/assets/screenshots/) are real captures of the UI. To refresh them, build `tess` in the main repo, then run:
+
+```sh
+node scripts/capture-screenshots.cjs ../tessaly/bin/tess
 ```
 
 ## Writing the docs
