@@ -53,4 +53,7 @@ test('pages and docs search run under the CSP', async ({ page }) => {
   // Theme and sidebar state come from Starlight's inline scripts.
   await expect(page.locator('html')).toHaveAttribute('data-theme', /light|dark/);
   expect(violations).toEqual([]);
+  // Search keeps fetching index chunks after the checks pass. Stop routing
+  // so a fetch still in flight when the page closes does not fail the test.
+  await page.unrouteAll({ behavior: 'ignoreErrors' });
 });
