@@ -3,6 +3,9 @@ title: Agents
 description: Set up agent CLIs and run them in a workspace with a live terminal.
 ---
 
+import Screenshot from '../../../components/Screenshot.astro';
+
+
 Tessaly runs any agent CLI you list in its config file. It starts the agent in a workspace's worktree, under a terminal, and shows that terminal in your browser.
 
 Tessaly does not read what the agent prints. It knows whether the agent runs, whether it has been quiet for a while, and how it ended.
@@ -48,6 +51,8 @@ Up to 16 agents run at once. Stop one to start another.
 The agent panel shows the agent's terminal as it runs. Click into it to type, and your keys go to the agent as in a local terminal. Resize the window and the agent's terminal resizes too.
 
 After the agent exits, the panel shows the end of its output. Tessaly keeps the full output in `~/.tessaly/logs/workspace-<id>.log`, up to 64 MiB per run.
+
+<Screenshot name="home" alt="An agent's live terminal open on the Home tab" />
 
 ## Stop an agent
 

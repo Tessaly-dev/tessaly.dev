@@ -3,6 +3,9 @@ title: Repositories
 description: Add the git repositories you want agents to work on.
 ---
 
+import Screenshot from '../../../components/Screenshot.astro';
+
+
 Tessaly works on git repositories you add. Adding a repository only records its path. Tessaly does not change any files in it.
 
 ## Add a repository
@@ -14,6 +17,8 @@ Tessaly works on git repositories you add. Adding a repository only records its 
 The path must be the top folder of a git work tree. A subfolder or a bare repository does not work. Tessaly names the repository after its folder. If the name is taken, it adds `-2`, `-3` and so on.
 
 The repository needs at least one commit before you can create a [workspace](/docs/workspaces/) in it.
+
+<Screenshot name="repositories" alt="The Repositories tab listing web-app, with the Repository folder field and Add repository button" />
 
 ## Remove a repository
 
