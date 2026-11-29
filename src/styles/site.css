@@ -128,7 +128,6 @@ h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.05; letter-spacing: -0.02
 .dark-band { background: var(--ink); color: var(--ink-fg); }
 .dark-band .intro p, .dark-band .after { color: var(--ink-muted); }
 .dark-band a { color: var(--amber); }
-.notice { border: 1px solid var(--amber); border-radius: 12px; padding: 14px 18px; color: var(--ink-fg); max-width: 760px; }
 .installs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px; }
 .method { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .method h3 { font-size: 17px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }

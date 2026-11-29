@@ -6,8 +6,6 @@ since: v0.1.0
 
 Every release is signed with [cosign](https://docs.sigstore.dev/cosign/system_config/installation/) using the release workflow's GitHub identity, and has a build provenance attestation on GitHub. There is no signing key to leak. Checking both proves the files came from the Tessaly release workflow and were not changed.
 
-There is no release yet. These steps apply from the first one.
-
 ## Release archives
 
 Download the archive for your platform, `checksums.txt` and `checksums.txt.sigstore.json` from the release page. You need cosign v2.4 or newer.
