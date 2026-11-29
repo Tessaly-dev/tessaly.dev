@@ -21,7 +21,7 @@ docker run -d --name tess \
 docker exec tess cat /data/token
 ```
 
-Open `http://localhost:7777`, sign in with the token, then add a passkey on the Passkeys tab. See [Sign in](/docs/sign-in/).
+Open `http://localhost:7777`, sign in with the token, then add a passkey in Settings, under Sign-in and passkeys. See [Sign in](/docs/sign-in/).
 
 - Publish the port on `127.0.0.1` only, as above. Inside the container, tess listens on `0.0.0.0` so Docker can reach it. The `-p 127.0.0.1:` part keeps it off your network.
 - `/data` holds the token, database, worktrees and logs. Keep it on a volume.
@@ -54,7 +54,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends nodejs npm \
 USER tess
 ```
 
-Then add the agent on the Settings tab, as in [Agents](/docs/agents/). Tessaly finds the CLI on the container's `PATH`.
+Then add the agent in Settings, under Agents, as in [Agents](/docs/agents/). Tessaly finds the CLI on the container's `PATH`.
 
 Sign the agent and gh in inside the container, so their credentials stay there:
 

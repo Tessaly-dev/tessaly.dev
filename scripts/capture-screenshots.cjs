@@ -140,59 +140,69 @@ export async function login(user: string, next: string) {
       await page.emulateMedia({ colorScheme: 'light' });
     };
 
+    const menu = (name) => page.getByRole('navigation', { name: 'Main menu' }).getByRole('button', { name: new RegExp(`^${name}`) });
+    const section = async (name) => {
+      await menu('Settings').click();
+      await page.getByRole('navigation', { name: 'Settings sections' }).getByRole('button', { name }).click();
+    };
+    const crumbs = page.getByRole('navigation', { name: 'Breadcrumb' });
+
     // Sign-in page, before signing in.
     await page.goto(url);
     await page.getByRole('heading', { name: 'Sign in' }).waitFor();
     await shot('sign-in', { height: 480 });
 
+    // First run: nothing set up yet, so Home shows the setup steps.
     await page.goto(`${url}/#token=${token}`);
-    await page.getByRole('button', { name: 'Sign out' }).waitFor();
+    await page.getByRole('heading', { name: 'Welcome to Tessaly' }).waitFor();
+    await shot('first-run');
 
-    await page.getByRole('tab', { name: 'Passkeys' }).click();
+    await section('Sign-in and passkeys');
     await page.getByRole('heading', { name: 'Passkeys' }).waitFor();
     await shot('passkeys', { height: 520 });
 
     // Settings: add claude in one click, so codex still shows as found.
-    await page.getByRole('tab', { name: 'Settings' }).click();
+    await section('Agents');
     const agents = page.getByRole('region', { name: 'Agents' });
     await agents.getByRole('button', { name: 'Add Claude Code' }).click();
     await agents.getByRole('list', { name: 'Agents' }).getByText('claude', { exact: true }).waitFor();
     await shot('agents', { el: agents });
 
-    await page.getByRole('tab', { name: 'Repositories' }).click();
+    await menu('Repositories').click();
     await page.getByLabel('Repository folder').fill(repo);
     await page.getByRole('button', { name: 'Add repository' }).click();
     await page.getByRole('listitem').filter({ hasText: repo }).waitFor();
     await page.getByLabel('Repository folder').fill('');
-    await shot('repositories', { height: 420 });
+    await shot('repositories', { height: 460 });
 
-    await page.getByRole('tab', { name: 'Home' }).click();
-    const detail = page.getByRole('region', { name: 'Workspace' });
-    await page.getByLabel('Workspace name').fill('fix-login');
-    await shot('new-workspace', { height: 700 });
-
-    const make = async (name, agentName, prompt, stop) => {
-      const nb = page.getByRole('button', { name: 'New workspace' });
-      if (await nb.isVisible() && (await nb.getAttribute('aria-expanded')) !== 'true') await nb.click();
+    // make creates a workspace. With a task it starts agentName on it.
+    const make = async (name, agentName, task, stop) => {
+      await page.getByRole('complementary').getByRole('button', { name: 'New workspace' }).click();
+      if (task) await page.getByLabel('What should the agent do?').fill(task);
+      await page.getByText('More options').click();
       await page.getByLabel('Workspace name').fill(name);
-      await page.getByRole('button', { name: 'Create workspace' }).click();
-      await detail.getByRole('heading', { name }).waitFor();
-      if (!agentName) return;
-      const sel = detail.getByLabel('Agent'); if (await sel.count()) await sel.selectOption(agentName);
-      await detail.getByLabel('Prompt').fill(prompt);
-      await detail.getByRole('button', { name: 'Start agent' }).click();
+      if (agentName) await page.getByRole('radio', { name: agentName, exact: true }).check();
+      await page.getByRole('button', { name: task ? 'Create and start agent' : 'Create without starting' }).click();
+      await crumbs.getByText(name, { exact: true }).waitFor();
+      if (!task) return;
       await sleep(1500);
-      if (stop) { await detail.getByRole('button', { name: 'Stop agent' }).click(); await sleep(800); }
+      if (stop) { await page.getByRole('button', { name: 'Stop agent' }).click(); await sleep(800); }
     };
+
+    await page.getByRole('complementary').getByRole('button', { name: 'New workspace' }).click();
+    await page.getByLabel('What should the agent do?').fill('Fix the login redirect loop after a session expires. Add a test for it.');
+    await shot('new-workspace');
+
     await make('write-docs');
-    await make('add-dark-mode', 'agent', 'add a dark mode toggle', true);
+    await make('add-dark-mode', 'agent', 'Add a dark mode toggle to the settings menu.', true);
 
     // Review the stopped workspace's changes, then open its pull request.
-    await detail.getByRole('button', { name: 'Review changes' }).click();
-    const changes = detail.getByRole('region', { name: 'Changes' });
+    await page.getByRole('tab', { name: 'Changes' }).click();
+    const changes = page.getByRole('region', { name: 'Changes' });
     await changes.getByText('src/auth/login.ts').first().waitFor();
     await shot('changes', { el: changes });
-    const ship = detail.getByRole('region', { name: 'Pull request' });
+    await page.getByRole('tab', { name: 'Pull request' }).click();
+    const ship = page.getByRole('region', { name: 'Pull request' });
     await ship.getByLabel('Description').fill('Adds a dark mode toggle to the settings menu.');
     await shot('open-pull-request', { el: ship });
     await ship.getByRole('button', { name: 'Open pull request' }).click();
@@ -200,16 +210,23 @@ export async function login(user: string, next: string) {
     await sleep(500);
     await shot('pull-request-checks', { el: ship });
 
-    await make('update-deps', 'busy', 'update dependencies');
-    await make('fix-login', 'agent', 'fix the login redirect loop');
+    await make('update-deps', 'busy', 'Update the dependencies.');
+    await make('fix-login', 'agent', 'Fix the login redirect loop after a session expires.');
     await sleep(7000);
-    await page.getByRole('region', { name: 'Needs your input' }).getByText('fix-login').click();
-    await sleep(1500);
+    await menu('Home').click();
+    await page.getByRole('button', { name: 'Reply: fix-login' }).waitFor();
     await shot('home');
 
-    await page.getByRole('tab', { name: 'Board' }).click();
+    // The workspace that waits for a reply: its terminal and message box.
+    await page.getByRole('button', { name: 'Reply: fix-login' }).click();
+    await page.getByLabel('Message to agent').waitFor();
+    await sleep(1500);
+    await shot('workspace');
+
+    await menu('Home').click();
+    await page.getByRole('button', { name: 'Board' }).click();
     await sleep(800);
-    await shot('board', { height: 440 });
+    await shot('board', { height: 520 });
 
     await browser.close();
   } finally {

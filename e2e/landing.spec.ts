@@ -6,7 +6,7 @@ test('the landing page shows Tessaly and says there is no release yet', async ({
   await expect(page.getByRole('note')).toContainText('No release yet');
   // Homebrew comes first among the install methods.
   await expect(page.locator('#install h3').first()).toContainText('Homebrew');
-  await expect(page.getByRole('img', { name: /The Tessaly Home tab/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /Tessaly's Home/ })).toBeVisible();
 });
 
 test('the landing page loads nothing from other sites', async ({ page }) => {
@@ -15,7 +15,7 @@ test('the landing page loads nothing from other sites', async ({ page }) => {
     if (new URL(r.url()).origin !== 'http://127.0.0.1:4321') others.push(r.url());
   });
   await page.goto('/', { waitUntil: 'networkidle' });
-  await page.getByRole('img', { name: /The Tessaly Home tab/ }).scrollIntoViewIfNeeded();
+  await page.getByRole('img', { name: /Tessaly's Home/ }).scrollIntoViewIfNeeded();
   await page.waitForLoadState('networkidle');
   expect(others).toEqual([]);
 });
