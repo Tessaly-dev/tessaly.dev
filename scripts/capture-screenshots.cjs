@@ -155,6 +155,10 @@ export async function login(user: string, next: string) {
     // First run: nothing set up yet, so Home shows the setup steps.
     await page.goto(`${url}/#token=${token}`);
     await page.getByRole('heading', { name: 'Welcome to Tessaly' }).waitFor();
+    // A build from source sees the last release as newer. Keep the notice out.
+    await sleep(1000);
+    const dismiss = page.getByRole('button', { name: 'Dismiss' });
+    if (await dismiss.count()) await dismiss.click();
     await shot('first-run');
 
     await section('Sign-in and passkeys');
@@ -216,6 +220,16 @@ export async function login(user: string, next: string) {
     await menu('Home').click();
     await page.getByRole('button', { name: 'Reply: fix-login' }).waitFor();
     await shot('home');
+
+    // The command bar, searching for a workspace, and the shortcut list.
+    await page.keyboard.press('Control+k');
+    await page.getByRole('combobox').fill('fix');
+    await shot('command-bar');
+    await page.keyboard.press('Escape');
+    await page.keyboard.press('?');
+    await page.getByRole('dialog', { name: 'Keyboard shortcuts' }).waitFor();
+    await shot('shortcuts');
+    await page.keyboard.press('Escape');
 
     // The workspace that waits for a reply: its terminal and message box.
     await page.getByRole('button', { name: 'Reply: fix-login' }).click();
