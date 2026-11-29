@@ -53,6 +53,20 @@ Once a pull request is open, Tessaly checks its CI status every minute and right
 
 On the Home tab, the workspace shows under Ready to review as "Pull request open" with "checks passed", "checks running" or "checks failing".
 
+### Status icon
+
+Added in v0.2.0.
+
+A small icon next to each workspace with an open pull request shows its checks at a glance, on the Home list, on the board and in the sidebar:
+
+| Icon | Means |
+| --- | --- |
+| Green tick | Every check passed or was skipped |
+| Blue open ring | Checks are still running |
+| Red cross | At least one check failed or was cancelled |
+
+Hover over the icon, or use a screen reader, to read its label. If Tessaly could not reach GitHub on its last try, the label adds "last update failed" and the icon keeps the last known status. The icon goes away once the pull request is merged or closed, or when it has no checks.
+
 After `tess serve` restarts, the status shows again within a minute. Archived workspaces are not checked.
 
 ## When something fails
