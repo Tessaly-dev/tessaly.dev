@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
 
-test('the landing page shows Tessaly and says there is no release yet', async ({ page }) => {
+test('the landing page shows Tessaly and the current release', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Run coding agents side by side');
-  await expect(page.getByRole('note')).toContainText('No release yet');
+  await expect(page.locator('.status')).toContainText('v0.1.0');
   // Homebrew comes first among the install methods.
   await expect(page.locator('#install h3').first()).toContainText('Homebrew');
   await expect(page.getByRole('img', { name: /The Tessaly Home tab/ })).toBeVisible();
