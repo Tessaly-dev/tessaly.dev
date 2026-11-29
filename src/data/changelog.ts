@@ -27,14 +27,13 @@ export interface Release {
 
 export const releases: Release[] = [
   {
-    version: 'v0.1.0-rc.1',
-    date: '2026-11-28',
-    prerelease: true,
+    version: 'v0.1.0',
+    date: '2026-11-29',
     summary:
-      'The first release candidate. Run coding agents side by side on your own machine, each in its own branch and worktree, and steer them all from your browser.',
+      'The first release. Run coding agents side by side on your own machine, each in its own branch and worktree, and steer them all from your browser.',
     features: [
       { title: 'A worktree for every task', body: 'Each workspace gets its own tess/<name> branch and git worktree, so agents never step on each other.', docs: '/docs/workspaces/' },
-      { title: 'Any agent CLI', body: 'List the agent CLIs you already use in config.toml and start them in a workspace.', docs: '/docs/agents/' },
+      { title: 'Any agent CLI', body: 'Set up the agent CLIs you already use on the Settings tab, with installed ones a click away, and start them in a workspace. No config file or restart needed.', docs: '/docs/agents/' },
       { title: 'Live terminal', body: 'Watch each agent work in your browser and type into its terminal.', docs: '/docs/agents/#use-the-live-terminal' },
       { title: 'Home and Board', body: 'Home lists what needs you first. The Board shows every task in a column for its stage.', docs: '/docs/home-and-board/' },
       { title: 'Resume after a restart', body: 'Agents cut off by a restart wait for you on Home and pick up with one click.', docs: '/docs/agents/#resume-after-a-restart' },
@@ -42,7 +41,7 @@ export const releases: Release[] = [
       { title: 'GitHub pull requests and checks', body: 'Open a pull request through your own gh sign-in and follow its CI checks.', docs: '/docs/pull-requests/' },
       { title: 'Passkeys', body: 'Sign in with a passkey, with a login token as the fallback and tess auth reset on the host.', docs: '/docs/sign-in/' },
       { title: 'Remote access', body: 'Reach Tessaly over an SSH tunnel, Tailscale, Cloudflare Tunnel, ngrok or your own HTTPS reverse proxy.', docs: '/docs/remote-access/' },
-      { title: 'Builds for macOS and Linux', body: 'Download tess for macOS and Linux on amd64 and arm64, or run the Docker image. Homebrew arrives with v0.1.0.', docs: '/docs/install/' },
+      { title: 'Install your way', body: 'Install tess with Homebrew, the install script or Docker on macOS and Linux, amd64 and arm64. Pick the stable, beta or nightly channel.', docs: '/docs/install/' },
       { title: 'Signed builds', body: 'Every download is signed with cosign and ships with an SBOM and build provenance you can check.', docs: '/docs/verify-downloads/' },
     ],
     fixes: [],

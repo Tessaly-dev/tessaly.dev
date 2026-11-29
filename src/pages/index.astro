@@ -130,7 +130,7 @@ const security = [
         </div>
         <p class="status">
           <span class="dot" aria-hidden="true"></span>
-          Early development. There is no release yet, so you build it from source today.
+          Early development. v0.1.0 is out for macOS and Linux.
         </p>
       </div>
       <div class="hero-logo">
@@ -222,27 +222,23 @@ const security = [
           <h2>Install</h2>
           <p>macOS, Linux on amd64 and arm64 (Raspberry Pi too), and Windows through WSL2.</p>
         </div>
-        <div class="notice" role="note">
-          <strong>No release yet.</strong> Homebrew, the install script and the Docker image start working with the
-          first release. Until then, build from source.
-        </div>
         <div class="installs">
           <div class="method">
-            <h3>Homebrew <span class="tag">after the first release</span></h3>
+            <h3>Homebrew</h3>
             <pre><code><span class="p">$</span> brew install tessaly-dev/tap/tess</code></pre>
           </div>
           <div class="method">
-            <h3>Install script <span class="tag">after the first release</span></h3>
+            <h3>Install script</h3>
             <pre><code><span class="p">$</span> curl -fsSL https://raw.githubusercontent.com/Tessaly-dev/tessaly/main/scripts/install.sh | sh</code></pre>
           </div>
           <div class="method">
-            <h3>Docker <span class="tag">after the first release</span></h3>
+            <h3>Docker</h3>
             <pre><code><span class="p">$</span> docker run -d --name tess -p 127.0.0.1:7777:7777 \
   -v tess-data:/data -v "$HOME/code:/home/tess/code" \
-  ghcr.io/tessaly-dev/tessaly:latest</code></pre>
+  ghcr.io/tessaly-dev/tessaly:stable</code></pre>
           </div>
           <div class="method">
-            <h3>Build from source <span class="tag ok">works today</span></h3>
+            <h3>Build from source</h3>
             <pre><code><span class="p">$</span> git clone https://github.com/tessaly-dev/tessaly.git
 <span class="p">$</span> cd tessaly && make setup && make build
 <span class="p">$</span> bin/tess serve</code></pre>

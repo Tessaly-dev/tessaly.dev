@@ -22,7 +22,7 @@ export const lanes: RoadmapLane[] = [
   {
     id: 'today',
     title: 'Works today',
-    note: 'On main now. Build from source until the first release.',
+    note: 'In the newest release and on main.',
     items: [
       { title: 'A worktree for every task', body: 'Each workspace gets its own tess/<name> branch and git worktree.', docs: '/docs/workspaces/' },
       { title: 'Any agent CLI', body: 'Set up the agent CLIs you already use on the Settings tab, with installed ones a click away, and start them in a workspace.', docs: '/docs/agents/' },

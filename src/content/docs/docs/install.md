@@ -4,10 +4,6 @@ description: Install tess with Homebrew, the install script, Docker or from sour
 since: v0.1.0
 ---
 
-:::caution[No release yet]
-Tessaly has no published release yet, so Homebrew, the install script and the Docker image do not work until the first one. For now, [build from source](#build-from-source).
-:::
-
 ## Choose a channel
 
 Tessaly has two release channels:
