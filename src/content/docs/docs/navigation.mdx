@@ -1,0 +1,55 @@
+---
+title: Navigation and shortcuts
+description: Move around Tessaly with the menu, the command bar and keyboard shortcuts.
+since: v0.2.0
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+
+## The menu
+
+The menu on the left holds:
+
+- Search or jump to, which opens the [command bar](#the-command-bar).
+- New workspace.
+- Home, with the number of workspaces that need you.
+- Repositories and Settings.
+- Workspaces: up to 8 workspaces that are not archived, each with a dot for its stage. Click one to open it.
+
+The bottom of the menu shows the daemon's version, the host you are connected to, and Sign out. On a phone-sized screen, the menu moves to a bar along the bottom of the screen.
+
+## The command bar
+
+Press Ctrl+K, or ⌘K on a Mac, to open the command bar. You can also press / or select Search or jump to in the menu.
+
+<Screenshot name="command-bar" alt="The command bar over Home, with Fix login found by typing fix" />
+
+Type to filter. The command bar finds:
+
+- Actions, such as New workspace and Sign out.
+- Pages: Home, Board, Repositories and each section of Settings.
+- Workspaces, by name, with their repository and stage.
+
+Every word you type must appear, in any order, so `log fix` finds Fix login. Use the up and down arrow keys to pick a result, Enter to open it and Esc to close the bar. Clicking a result opens it too.
+
+In an agent's terminal, Ctrl+K goes to the agent, since many shells use it. Click outside the terminal first, or use the menu.
+
+## Keyboard shortcuts
+
+| Keys | What it does |
+| --- | --- |
+| Ctrl+K or ⌘K | Open or close the command bar |
+| / | Open the command bar |
+| C or N | New workspace |
+| G then H | Go to Home |
+| G then B | Go to the board |
+| G then R | Go to Repositories |
+| G then S | Go to Settings |
+| ? | Show the keyboard shortcuts |
+| Esc | Close the command bar or the shortcut list |
+
+For two-key shortcuts, press G, let go, then press the second key within a second.
+
+Shortcuts with a single key do nothing while you type in a field or in an agent's terminal, so they never get in the way of a prompt. Press ? anywhere else to see the list in Tessaly.
+
+<Screenshot name="shortcuts" alt="The keyboard shortcuts list" />

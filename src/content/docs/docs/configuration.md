@@ -56,7 +56,7 @@ How Tessaly checks for new versions. Leave it out to check once a day on the sta
 
 ### [agents.\<name\>]
 
-One section per agent CLI. The name uses lower-case letters, digits and dashes, up to 32 characters. You can also add agents on the Settings tab, with no restart. An agent in this file cannot be changed there, and the Settings tab cannot add another agent with its name.
+One section per agent CLI. The name uses lower-case letters, digits and dashes, up to 32 characters. You can also add agents in Settings, under Agents, with no restart. An agent in this file cannot be changed there, and Settings cannot add another agent with its name.
 
 | Key | Required | What it does |
 | --- | --- | --- |

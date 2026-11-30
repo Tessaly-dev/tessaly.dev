@@ -9,28 +9,38 @@ import Screenshot from '../../../components/Screenshot.astro';
 
 ## Home
 
-The Home tab lists your workspaces by what they need from you, most urgent first:
+Home opens first. It lists your workspaces by what they need from you, most urgent first. The number next to Home in the menu counts the workspaces that wait for you. Tiles at the top count the workspaces in each stage that matters: Waiting for you, Ready to review, Working and Failed.
 
 | Group | What is in it |
 | --- | --- |
-| Needs your input | Agents that have been quiet for 5 seconds, so they probably wait for you. Also runs that were cut off when `tess serve` stopped, with a Resume button when the agent has a `resume` command |
+| Waiting for your reply | Agents that have been quiet for 5 seconds, so they probably wait for you. Also runs that were cut off when `tess serve` stopped, with a Resume button when the agent has a `resume` command |
 | Ready to review | Agents that exited with code 0, agents you stopped, and workspaces you opened a pull request from without running an agent. When a pull request is open, its CI check status shows under the workspace, with a [status icon](/docs/pull-requests/#status-icon) |
 | Failed | Agents that exited with another code, and workspaces whose setup failed |
-| Running | Agents that are working and printing output |
+| Working | Agents that are working and printing output |
 | Not started | Workspaces where no agent has run yet |
 
-<Screenshot name="home" alt="The Home tab with workspaces under Needs your input, Ready to review, Running and Not started" />
+<Screenshot name="home" alt="Home with workspaces under Waiting for your reply, Ready to review, Working and Not started" />
+
+Each workspace shows its repository, branch, agent and one line on why it sits in its group. The button on the right is the next step: Reply, Review changes, See pull request, See output, Watch or Start agent. It opens the workspace on the right tab. Click the workspace's name to open it on the Agent tab.
 
 Empty groups are hidden, and archived workspaces do not show. The list updates every 2 seconds, so workspaces move between groups on their own.
 
-Needs your input is a guess. Tessaly cannot read what an agent prints, so an agent that thinks for 5 seconds without printing also lands there.
+Waiting for your reply is a guess. Tessaly cannot read what an agent prints, so an agent that thinks for 5 seconds without printing also lands there.
 
-Click a workspace to open it beside the list. You see its repository, branch and state, and its agent panel with the [live terminal](/docs/agents/#use-the-live-terminal). On a phone, the panel shows below the list.
+## First run
+
+Until you have a workspace, Home shows three steps instead of the list: add an agent, add a repository and start your first workspace. Each step has a button that opens the page that does it, and gets a check mark once done.
+
+<Screenshot name="first-run" alt="Home on first run, with the three setup steps and how Tessaly works" />
 
 ## Board
 
-The Board tab shows every workspace as a card in a column for its stage: Not started, Running, Needs your input, Ready to review, Failed and Archived. Use it to see all your tasks at once.
+Select Board at the top of Home to see every workspace as a card in a column for its stage: Not started, Working, Waiting for you, Ready to review, Failed and Archived. Use it to see all your tasks at once. Select List to go back. Tessaly remembers which one you used last.
 
-<Screenshot name="board" alt="The Board tab with a column for each stage" />
+<Screenshot name="board" alt="The board with a column for each stage" />
 
-Click a card to open the workspace on the Home tab. Archived cards show the branch that was kept, and do not open.
+Click a card to open its workspace. Archived cards show the branch that was kept, and do not open.
+
+## Get around faster
+
+Press Ctrl+K, or ⌘K on a Mac, to search for a workspace or a page, and C to start a new workspace. See [Navigation and shortcuts](/docs/navigation/) for the menu, the command bar and every shortcut.

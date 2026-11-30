@@ -11,15 +11,32 @@ A workspace is one task in one repository. It has its own git branch and its own
 
 ## Create a workspace
 
-1. On the Home tab, select New workspace. The form shows on its own when you have none.
-2. Pick a repository and type a name, such as `fix login`.
-3. Select Create workspace.
+1. Select New workspace in the menu, or press C.
+2. Under What should the agent do?, describe the task. This is the agent's first prompt.
+3. Pick a repository and an agent. Tessaly picks the ones you used last.
+4. Select Create and start agent.
 
-<Screenshot name="new-workspace" alt="The new workspace form with a Repository menu, a Workspace name field and the branch name it will create" />
+<Screenshot name="new-workspace" alt="The New workspace page with the task, a Repository menu and a choice of agent" />
+
+Tessaly names the workspace after the first words of the task, such as `fix-login-redirect-loop-after`. To pick another name, open More options and type it. The branch name it will create shows next to More options.
+
+To create the workspace without starting an agent, select Create without starting. You start one later from the workspace's Agent tab.
 
 Tessaly turns the name into lower-case letters, digits and dashes, such as `fix-login`. Then it creates the branch `tess/fix-login` from the repository's current `HEAD`, and checks it out in a new worktree at `~/.tessaly/worktrees/<repo>/fix-login`.
 
 Tessaly never reuses a branch. If `tess/<name>` already exists, pick another name.
+
+## The workspace page
+
+Each workspace has a page of its own. Its title, a coloured label for its stage and one line on what happens now sit at the top, with Resume, Stop agent and Archive on the right. Three tabs hold the work:
+
+- Agent: the [live terminal](/docs/agents/#use-the-live-terminal) and a box to message the agent.
+- Changes: every change the workspace made. See [Review changes](#review-changes).
+- Pull request: open a pull request and follow its checks. See [Pull requests](/docs/pull-requests/).
+
+<Screenshot name="workspace" alt="A workspace page with the Agent tab open, the agent's terminal, a message box and the workspace details" />
+
+The panel on the right shows the repository, branch, agent and folder of the workspace. Select Home in the breadcrumb at the top to go back.
 
 ## States
 
@@ -34,16 +51,16 @@ Tessaly never reuses a branch. If `tess/<name>` already exists, pick another nam
 
 ## Review changes
 
-Open a workspace and select Review changes. Tessaly shows everything the workspace changed since it was created: commits on its branch, staged and unstaged edits, and new files git does not ignore. Each file shows its added and removed lines.
+Open a workspace and select the Changes tab, or select Review changes on Home. Tessaly shows everything the workspace changed since it was created: commits on its branch, staged and unstaged edits, and new files git does not ignore. Each file shows its added and removed lines.
 
 <Screenshot name="changes" alt="The changes panel showing one changed file with its added and removed lines" />
 
 Select Refresh changes to load the diff again while an agent works. A very large diff stops at 1 MiB or 500 new files, and the panel says so.
 
-When the work is ready, [open a pull request](/docs/pull-requests/).
+If something is not right, select Ask the agent for changes under the diff to go back to the Agent tab. When the work is ready, [open a pull request](/docs/pull-requests/).
 
 ## Archive a workspace
 
-Select Archive. Tessaly removes the worktree and keeps the branch.
+Open the workspace and select Archive at the top. Tessaly removes the worktree and keeps the branch.
 
 If the worktree has uncommitted or untracked files, Tessaly refuses, so you do not lose work. Commit or delete those files first. You also need to stop a running agent first.

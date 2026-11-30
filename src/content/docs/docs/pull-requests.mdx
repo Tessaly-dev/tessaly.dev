@@ -20,12 +20,12 @@ Do these once, on the machine that runs `tess serve`, as the same user:
 3. Make sure `git push` works without a password prompt. Use SSH with a key in your SSH agent, or HTTPS with a credential helper. `gh auth setup-git` sets up the helper for you.
 4. Set your git name and email: `git config --global user.name "Your Name"` and `git config --global user.email you@example.com`.
 
-Each repository needs a remote named `origin` on GitHub.
+Each repository needs a remote named `origin` on GitHub. GitHub Enterprise works too: sign in to your server with `gh auth login --hostname <your server>`, and Tessaly picks it up within 5 minutes.
 
 ## Open a pull request
 
-1. Open the workspace on the Home tab and stop its agent if one runs.
-2. Under Pull request, check the title. It starts from the workspace name.
+1. Open the workspace and stop its agent if one runs.
+2. Select the Pull request tab and check the title. It starts from the workspace name.
 3. Add a description if you want one.
 4. Select Open pull request.
 
@@ -47,11 +47,13 @@ Once a pull request is open, the panel shows Push changes and a commit message f
 
 ## Check status
 
-Once a pull request is open, Tessaly checks its CI status every minute and right after each push. The Pull request panel lists every check, failed ones first, with a link to each.
+Once a pull request is open, Tessaly checks its CI status right after each push, then every minute while checks run and every 5 minutes once they finish. It stops checking once the pull request is merged or closed. The Pull request panel lists every check, failed ones first, with a link to each. A check that was re-run shows only its latest run.
+
+Tessaly makes at most 600 background calls to GitHub an hour, well under the 5,000 GitHub allows, so your other tools that use the same gh sign-in keep working. If GitHub reports its rate limit hit, Tessaly waits 15 minutes before it asks again.
 
 <Screenshot name="pull-request-checks" alt="The Pull request panel listing a failed, a running and a passed check" />
 
-On the Home tab, the workspace shows under Ready to review as "Pull request open" with "checks passed", "checks running" or "checks failing".
+On Home, the workspace shows under Ready to review as "Pull request open" with "checks passed", "checks running" or "checks failing".
 
 ### Status icon
 
@@ -79,4 +81,6 @@ The panel shows the message from git or gh, with any credentials in a remote URL
 | `gh auth login` | Sign in to gh on the machine that runs `tess serve` |
 | `could not read Username` or `Permission denied (publickey)` | Set up push credentials, see step 3 above. Git runs without a terminal, so it cannot ask for a password |
 | `Please tell me who you are` | Set your git name and email, see step 4 above |
+| `only GitHub repos are supported for now` | The repository's `origin` is not on GitHub, or gh has no sign-in for its server. Run `gh auth login --hostname <your server>` for GitHub Enterprise |
+| `paused to save your GitHub rate limit` | Tessaly or another tool used up the hourly limit. Checks start again at the time shown |
 | `rejected` | The remote branch has commits your branch lacks. Tessaly never forces a push, so pull those commits into the branch first |

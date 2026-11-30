@@ -40,7 +40,7 @@ On an `https://` `public_url`, the session cookie is sent over HTTPS only. Tessa
 ## Check that it works
 
 1. Open your address and sign in.
-2. Add a passkey on the Passkeys tab, if you use HTTPS.
+2. Add a passkey in Settings, under Sign-in and passkeys, if you use HTTPS.
 3. Open a workspace with a running agent and type into its terminal.
 
 If the page shows `forbidden host`, the `Host` header does not match. Check `public_url` and the proxy's host settings. If the terminal stays empty, the proxy drops WebSocket upgrades.

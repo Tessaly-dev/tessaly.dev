@@ -4,7 +4,7 @@ description: See when a new version of Tessaly is out, pick a channel, or turn t
 since: v0.1.0
 ---
 
-When a new version of Tessaly is out, a notice shows above the tabs:
+When a new version of Tessaly is out, a notice shows at the top of the page:
 
 > Tessaly v0.2.0 is available. You run v0.1.0. See what changed
 
@@ -37,7 +37,7 @@ Tessaly has three channels:
 
 - **stable**, the default: the newest release of the previous minor version, such as 0.2.x while 0.3 is the newest.
 - **beta**: the newest release of all, such as 0.3.x.
-- **nightly**: the latest build of `main`, made each night it changes. The notice shows the build's short commit and links to the [nightly release](https://github.com/Tessaly-dev/tessaly/releases/tag/nightly) instead of the changelog. Nightly builds are untested between releases.
+- **nightly**: the latest build of `main`, made each night it changes. The notice shows the build's short commit and links to the [nightly releases](https://github.com/Tessaly-dev/tessaly/releases?q=nightly&expanded=true) instead of the changelog. Nightly builds are untested between releases.
 
 Release candidates, such as `v0.3.0-rc.1`, never show in any channel. To pick beta or nightly, set:
 
