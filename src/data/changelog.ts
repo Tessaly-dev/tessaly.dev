@@ -33,9 +33,9 @@ export const releases: Release[] = [
       'A new look. Tessaly has a sidebar, a command bar and keyboard shortcuts, you can message an agent from its workspace, and every workspace shows its pull request checks at a glance.',
     features: [
       { title: 'A redesigned UI', body: 'A sidebar lists your workspaces, Home groups them by what they need, and each row has a button for its next step.', docs: '/docs/home-and-board/' },
-      { title: 'Command bar and shortcuts', body: 'Press Ctrl+K or ⌘K to jump to any workspace or action, and use keyboard shortcuts for the common ones.' },
-      { title: 'Message the agent', body: 'Type to an agent from a message box on its workspace page, without opening the terminal.', docs: '/docs/agents/' },
-      { title: 'Pull request checks everywhere', body: 'Each workspace row and the sidebar show whether its pull request checks pass, fail or still run.', docs: '/docs/pull-requests/' },
+      { title: 'Command bar and shortcuts', body: 'Press Ctrl+K or ⌘K to jump to any workspace or action, and use keyboard shortcuts for the common ones.', docs: '/docs/navigation/' },
+      { title: 'Message the agent', body: 'Type to an agent from a message box on its workspace page, without opening the terminal.', docs: '/docs/agents/#message-the-agent' },
+      { title: 'Pull request checks everywhere', body: 'Each workspace row and the sidebar show whether its pull request checks pass, fail or still run.', docs: '/docs/pull-requests/#status-icon' },
     ],
     fixes: [],
   },
