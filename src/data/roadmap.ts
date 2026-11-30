@@ -25,8 +25,10 @@ export const lanes: RoadmapLane[] = [
     note: 'In the newest release and on main.',
     items: [
       { title: 'A worktree for every task', body: 'Each workspace gets its own tess/<name> branch and git worktree.', docs: '/docs/workspaces/' },
-      { title: 'Any agent CLI', body: 'Set up the agent CLIs you already use on the Settings tab, with installed ones a click away, and start them in a workspace.', docs: '/docs/agents/' },
+      { title: 'Any agent CLI', body: 'Set up the agent CLIs you already use in Settings, with installed ones a click away, and start them in a workspace.', docs: '/docs/agents/' },
       { title: 'Live terminal', body: 'Watch each agent work in your browser and type into its terminal.', docs: '/docs/agents/#use-the-live-terminal' },
+      { title: 'Message the agent', body: 'Reply to an agent or give it a new instruction from a box below its terminal, with y, n and continue a click away.', docs: '/docs/agents/#message-the-agent' },
+      { title: 'Command bar and shortcuts', body: 'Press Ctrl+K or ⌘K to jump to any workspace or page, and use familiar keyboard shortcuts.', docs: '/docs/navigation/' },
       { title: 'Home and Board', body: 'Home lists what needs you first. The Board shows every task in a column for its stage.', docs: '/docs/home-and-board/' },
       { title: 'Resume after a restart', body: 'Agents cut off by a restart wait for you on Home and pick up with one click.', docs: '/docs/agents/#resume-after-a-restart' },
       { title: 'Diff review', body: 'Read every change a workspace made against its base before you ship it.', docs: '/docs/workspaces/#review-changes' },

@@ -13,9 +13,9 @@ Tessaly does not read what the agent prints. It knows whether the agent runs, wh
 
 ## Set up an agent
 
-Open the Settings tab. Agents you add there work at once. You do not edit a file or restart `tess serve`.
+Open Settings from the menu, then Agents. Agents you add there work at once. You do not edit a file or restart `tess serve`.
 
-<Screenshot name="agents" alt="The Agents section of the Settings tab, with Claude Code set up and Codex CLI found on this machine" />
+<Screenshot name="agents" alt="The Agents section of Settings, with Claude Code set up and Codex CLI found on this machine" />
 
 The agent CLI must be installed and signed in on the machine that runs `tess serve`, as the same user.
 
@@ -73,12 +73,16 @@ resume = ["claude", "--continue"]
 command = ["bash"]
 ```
 
-`command` and `resume` take the same arguments as the form, as a list. Restart `tess serve` after you change the file. These agents show on the Settings tab as "Set in config.toml", and you change them only in the file. See [Configuration](/docs/configuration/#agentsname).
+`command` and `resume` take the same arguments as the form, as a list. Restart `tess serve` after you change the file. These agents show in Settings as "Set in config.toml", and you change them only in the file. See [Configuration](/docs/configuration/#agentsname).
 
 ## Run an agent
 
-1. Open a workspace on the [Home tab](/docs/home-and-board/).
-2. Pick an agent and type a prompt.
+The quickest way is to describe the task when you [create a workspace](/docs/workspaces/#create-a-workspace), and select Create and start agent.
+
+To start an agent in a workspace you already have:
+
+1. Open the workspace, on its Agent tab.
+2. Under What should the agent do?, type a prompt. If you set up more than one agent, pick one.
 3. Select Start agent.
 
 The agent starts in the workspace's worktree. It gets your environment without any `TESSALY_*` or `GIT_*` variables, plus `TESSALY_WORKSPACE` and `TESSALY_BRANCH`.
@@ -87,24 +91,32 @@ Up to 16 agents run at once. Stop one to start another.
 
 ## Use the live terminal
 
-The agent panel shows the agent's terminal as it runs. Click into it to type, and your keys go to the agent as in a local terminal. Resize the window and the agent's terminal resizes too.
+The Agent tab shows the agent's terminal as it runs. Resize the window and the agent's terminal resizes too.
 
-After the agent exits, the panel shows the end of its output. Tessaly keeps the full output in `~/.tessaly/logs/workspace-<id>.log`, up to 64 MiB per run.
+After the agent exits, the tab shows the end of its output. Tessaly keeps the full output in `~/.tessaly/logs/workspace-<id>.log`, up to 64 MiB per run.
 
-<Screenshot name="home" alt="An agent's live terminal open on the Home tab" />
+<Screenshot name="workspace" alt="An agent's live terminal on the Agent tab, with the message box below it" />
+
+## Message the agent
+
+While the agent runs, a message box sits below its terminal. Type a reply or a new instruction and press Enter, or select Send. Shift+Enter adds a line. Tessaly pastes your message into the terminal and presses Enter for you, so the agent sees it as if you typed it.
+
+For quick answers, select y, n or continue above the box. When the agent waits for you, a line above the box says so.
+
+For keys the box cannot send, such as Ctrl+C or the arrow keys, click into the terminal and type. Your keys go to the agent as in a local terminal.
 
 ## Stop an agent
 
-Select Stop agent. Tessaly asks the agent and every process it started to stop, and forces them after 10 seconds. The workspace then shows that it exited, with the exit code. You can start an agent again in the same workspace.
+Open the workspace and select Stop agent at the top. Tessaly asks the agent and every process it started to stop, and forces them after 10 seconds. The workspace then shows that it exited, with the exit code. You can start an agent again in the same workspace.
 
 Stopping `tess serve` stops every agent.
 
 ## Resume after a restart
 
-If `tess serve` stops or crashes while an agent runs, the run is cut off. On the next start, the workspace shows under Needs your input on the Home tab as "Cut off when tess stopped". Nothing restarts on its own.
+If `tess serve` stops or crashes while an agent runs, the run is cut off. On the next start, the workspace shows under Waiting for your reply on Home as "Cut off when tess stopped". Nothing restarts on its own.
 
 If the agent has a `resume` command, the workspace shows a Resume button. Select it to run that command in the same worktree. Without a `resume` command, open the workspace and start a new run.
 
 ## Waiting for you
 
-When a running agent prints nothing for 5 seconds, Tessaly moves it to Needs your input. Agents print while they work, so a quiet terminal usually means a question for you. An agent that thinks for 5 seconds without printing also lands there.
+When a running agent prints nothing for 5 seconds, Tessaly moves it to Waiting for your reply on Home. Agents print while they work, so a quiet terminal usually means a question for you. An agent that thinks for 5 seconds without printing also lands there.

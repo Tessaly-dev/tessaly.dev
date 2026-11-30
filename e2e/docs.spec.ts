@@ -9,7 +9,7 @@ for (const scheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: scheme });
     await page.goto('/docs/home-and-board/');
     // The hidden one is left out of the accessibility tree.
-    const shown = page.getByRole('img', { name: 'The Board tab with a column for each stage' });
+    const shown = page.getByRole('img', { name: 'The board with a column for each stage' });
     await expect(shown).toHaveCount(1);
     await shown.scrollIntoViewIfNeeded();
     await expect(shown).toHaveJSProperty('complete', true);

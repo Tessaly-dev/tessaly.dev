@@ -4,7 +4,7 @@ description: See when a new version of Tessaly is out, pick a channel, or turn t
 since: v0.1.0
 ---
 
-When a new version of Tessaly is out, a notice shows above the tabs:
+When a new version of Tessaly is out, a notice shows at the top of the page:
 
 > Tessaly v0.2.0 is available. You run v0.1.0. See what changed
 
