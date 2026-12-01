@@ -32,7 +32,7 @@ export const lanes: RoadmapLane[] = [
       { title: 'Home and Board', body: 'Home lists what needs you first. The Board shows every task in a column for its stage.', docs: '/docs/home-and-board/' },
       { title: 'Resume after a restart', body: 'Agents cut off by a restart wait for you on Home and pick up with one click.', docs: '/docs/agents/#resume-after-a-restart' },
       { title: 'Diff review', body: 'Read every change a workspace made against its base before you ship it.', docs: '/docs/workspaces/#review-changes' },
-      { title: 'Activity and checkpoints', body: 'A timeline of what happened in each workspace, and a checkpoint of its files after every agent turn that you can restore and undo.', docs: '/docs/activity/' },
+      { title: 'Activity timeline', body: 'See what happened in each workspace, from agent runs to pull request checks, newest first.', docs: '/docs/activity/' },
       { title: 'GitHub pull requests and checks', body: 'Open a pull request through your own gh sign-in and follow its CI checks.', docs: '/docs/pull-requests/' },
       { title: 'Passkeys', body: 'Sign in with a passkey, with a login token as the fallback and tess auth reset on the host.', docs: '/docs/sign-in/' },
       { title: 'Remote access', body: 'Reach Tessaly over an SSH tunnel, Tailscale, Cloudflare Tunnel, ngrok or your own HTTPS reverse proxy.', docs: '/docs/remote-access/' },

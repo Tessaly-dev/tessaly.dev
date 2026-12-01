@@ -1,12 +1,12 @@
 ---
-title: Activity and checkpoints
-description: See what happened in a workspace, and roll its files back to an earlier point.
+title: Activity
+description: See what happened in a workspace, newest first.
 since: v0.3.0
 ---
 
 import Screenshot from '../../../components/Screenshot.astro';
 
-Every workspace keeps a timeline of what happened in it, and a checkpoint of its files after each agent turn. If an agent takes a wrong turn, you can put the files back the way they were.
+Every workspace keeps a timeline of what happened in it, so you can catch up on an agent's work at a glance.
 
 ## See the activity
 
@@ -14,30 +14,12 @@ Open a workspace and select the Activity tab. The newest entry is at the top. Yo
 
 - When the workspace was created, failed or was archived.
 - When an agent started, resumed, went quiet, stopped or exited, with the first line of its task.
-- Each checkpoint, with how many files and lines changed since the one before.
-- When you restored a checkpoint.
 - When you opened a pull request or pushed to it, when its checks passed or failed, and when it was merged or closed.
 
-The tab updates while it is open. Select Show older to see entries past the newest 100. Tessaly keeps the newest 5000 entries for each workspace.
+The tab updates while it is open. Select Show older to see entries past the newest 100. Tessaly keeps the newest 5000 entries for each workspace, in its local database. Nothing leaves your machine.
 
-<Screenshot name="activity" alt="The Activity tab with a timeline of events and a confirm box to restore checkpoint 1" />
+<Screenshot name="activity" alt="The Activity tab with a timeline of events, newest first" />
+
+Tessaly removes common secrets, such as API keys and passwords, from entries before it saves them.
 
 Agents run in a terminal, so Tessaly cannot see their tool calls, the commands they run or what they cost. Those will show for agents that report them.
-
-## Checkpoints
-
-Tessaly takes a checkpoint when the agent goes quiet, which usually means it finished a turn and waits for you, and when it stops. If nothing changed since the last one, it takes none.
-
-A checkpoint holds every file in the workspace that git does not ignore, committed or not. Files your `.gitignore` covers, such as `.env`, are never copied. New files over 50 MiB are left out too.
-
-Checkpoints live in your repository as git commits under `refs/tessaly/checkpoints/`. They are not branches or tags, so `git push` never sends them, and taking one does not change your branch, staged changes or stash. Each workspace keeps its newest 200, and archiving a workspace deletes them.
-
-## Restore a checkpoint
-
-1. Stop the agent. You cannot restore while it runs.
-2. On the Activity tab, find the checkpoint and select Restore.
-3. Read the note and select Restore files.
-
-Tessaly first saves your current files as a new checkpoint, then puts back the files as they were. To change your mind, select Undo restore.
-
-A restore changes only files. Commits the agent made stay in the branch history, and your next commit records the rolled back files. Files git ignores stay as they are.
