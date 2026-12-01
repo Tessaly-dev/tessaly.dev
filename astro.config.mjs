@@ -52,6 +52,7 @@ export default defineConfig({
             'docs/home-and-board',
             'docs/navigation',
             'docs/pull-requests',
+            'docs/activity',
             'docs/updates',
           ],
         },
