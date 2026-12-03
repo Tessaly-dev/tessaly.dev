@@ -48,6 +48,7 @@ export default defineConfig({
           items: [
             'docs/repositories',
             'docs/agents',
+            'docs/chat',
             'docs/workspaces',
             'docs/home-and-board',
             'docs/navigation',

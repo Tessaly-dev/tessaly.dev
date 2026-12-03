@@ -1,0 +1,77 @@
+---
+title: Chat with agents
+description: Talk to agents that speak the Agent Client Protocol in a chat, answer their permission requests, and review their edits as they happen.
+since: v0.3.0
+---
+
+Agents that speak the Agent Client Protocol (ACP) show as a chat instead of a terminal. You read their replies, see each file they read or edit, follow their plan, and answer when they ask permission to do something. Other agents keep their terminal, with a text view of their screen as the simple choice.
+
+## Agents that work as a chat
+
+| Agent | What to install |
+| --- | --- |
+| Gemini CLI | Nothing more. Tessaly runs `gemini --acp`. |
+| opencode | Nothing more. Tessaly runs `opencode acp`. |
+| Claude Code | The adapter: `npm install -g @agentclientprotocol/claude-agent-acp` |
+| Codex CLI | The adapter: `npm install -g @agentclientprotocol/codex-acp` |
+
+Install and sign in to each agent on the machine that runs `tess serve`, as the same user. Each agent keeps its own sign-in, API keys and settings. Tessaly stores no API keys.
+
+On the Settings tab, agents found on this machine show an Add button. A chat agent that still needs its adapter shows under Chat with more agents, with the command to run. Run it, then reload the page.
+
+To add another agent that speaks ACP, fill in the Add an agent form and tick Speaks ACP, so show it as a chat. A chat agent's command cannot use `{prompt}` or `{prompt_file}`, and it has no resume command. See [Agents](/docs/agents/#add-any-other-agent).
+
+In `config.toml`, set `chat = true`:
+
+```toml
+[agents.gemini]
+command = ["gemini", "--acp"]
+chat = true
+```
+
+## Start a chat
+
+Create a workspace with a task, or start the agent from the workspace's Agent tab. Your task becomes the first message.
+
+Type in the box at the bottom and press Enter to send. Shift+Enter adds a new line. While the agent works, the button reads Stop turn. Select it to end the turn without stopping the agent.
+
+## What the chat shows
+
+- Your messages, and the agent's replies with basic formatting: headings, bold, italic, code, lists and links.
+- Thinking: the agent's reasoning, folded away. Select it to read it.
+- Tool calls: each file the agent reads, edits, moves or deletes, each command it runs, and each search. An edit shows its diff. A command shows its output. A tool call that names a path outside the workspace's worktree gets an Outside the worktree tag.
+- Plan: the steps the agent plans, and which one it works on.
+- Notices from Tessaly, for example when the agent stopped with an error.
+
+## Answer a permission request
+
+When the agent wants to run a command or change a file, the chat shows what it asks, with the choices the agent offers, such as Allow once, Always allow and Reject. Until you answer, the workspace shows Needs your approval, and the [Home tab](/docs/home-and-board/) lists it with the agents waiting for you.
+
+Always allow lets the agent do the same kind of thing again without asking. Once you have a [passkey](/docs/sign-in/), Always allow asks you to confirm with it, unless you used it in the last 5 minutes.
+
+## Pick a model and a mode
+
+Under the message box, Model and Mode list what the agent offers, for example a fast model and a large one, or a mode that asks before each edit and one that edits freely. Tessaly does not keep its own list: each agent reports its own.
+
+To use models from other providers, such as Grok, DeepSeek or GLM, set them up in the agent itself, for example in opencode's own config. Then pick them here.
+
+## After the agent stops
+
+The chat stays readable after the agent exits, and after `tess serve` restarts. Tessaly keeps it in `~/.tessaly/logs/workspace-<id>.chat.jsonl`, readable only by you.
+
+Start the agent again in the same workspace and, when the agent supports it, it picks up the same conversation.
+
+## Terminal agents
+
+Agents without ACP, such as Aider or your own scripts, get a View switch above the screen:
+
+- Chat shows the agent's screen as plain text, with the message box below it. Colours and cursor movement are gone.
+- Terminal shows the [live terminal](/docs/agents/#use-the-live-terminal), for colours, keys and full control.
+
+Tessaly remembers your choice in this browser.
+
+## Safety
+
+Everything an agent says shows as text. Tessaly never turns it into HTML, so a reply cannot run script in your browser. Links open only for `http` and `https` addresses, in a new tab, with the host shown next to the link text. Images never load: they show as links instead.
+
+Tessaly does not let a chat agent read or write files or run commands through Tessaly. The agent uses its own tools in its worktree, as it would in your terminal.

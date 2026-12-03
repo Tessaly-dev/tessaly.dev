@@ -1,13 +1,13 @@
 ---
 title: Agents
-description: Set up agent CLIs and run them in a workspace with a live terminal.
+description: Set up agent CLIs and run them in a workspace as a chat or a live terminal.
 since: v0.1.0
 ---
 
 import Screenshot from '../../../components/Screenshot.astro';
 
 
-Tessaly runs the agent CLIs you set up, such as Claude Code, Codex or Aider. It starts the agent in a workspace's worktree, under a terminal, and shows that terminal in your browser.
+Tessaly runs the agent CLIs you set up, such as Claude Code, Codex or Aider. It starts the agent in a workspace's worktree and shows it in your browser: as a [chat](/docs/chat/) for agents that speak the Agent Client Protocol (ACP), or as a terminal for the rest.
 
 Tessaly does not read what the agent prints. It knows whether the agent runs, whether it has been quiet for a while, and how it ended.
 
@@ -21,7 +21,7 @@ The agent CLI must be installed and signed in on the machine that runs `tess ser
 
 ### Add an installed CLI in one click
 
-Under Found on this machine, Tessaly lists the agent CLIs it finds on the `PATH` of `tess serve`: Claude Code, Codex CLI, Gemini CLI, opencode and Aider. Select Add next to one. Tessaly fills in a command that starts it with your prompt, and a resume command where the CLI has one. Select Edit to change either.
+Under Found on this machine, Tessaly lists the agent CLIs it finds on the `PATH` of `tess serve`: Claude Code, Codex CLI, Gemini CLI, opencode and Aider. Select Add next to one. Claude Code, Codex CLI, Gemini CLI and opencode run as a [chat](/docs/chat/). Claude Code and Codex CLI need a small adapter for that, and Settings shows the command to install it under Chat with more agents. Each of the four also has a terminal version, such as Claude Code (terminal), which starts the CLI's own screen with your prompt and a resume command where the CLI has one. Select Edit to change a command.
 
 Tessaly only looks for the programs. It does not run them to find them.
 
@@ -32,6 +32,7 @@ Fill in the Add an agent form:
 - Name: lower-case letters, digits and dashes, up to 32 characters.
 - Command: the program and its arguments, one argument per line. Tessaly does not run it through a shell, so `|`, `&&` and `$VAR` have no special meaning, and an argument with spaces needs no quotes.
 - Resume command: optional. The command that picks the agent's last session back up. See [Resume after a restart](#resume-after-a-restart).
+- Speaks ACP, so show it as a chat: tick this for an agent that speaks the Agent Client Protocol. See [Chat with agents](/docs/chat/).
 
 Two lines have a special meaning:
 
@@ -91,7 +92,7 @@ Up to 16 agents run at once. Stop one to start another.
 
 ## Use the live terminal
 
-The Agent tab shows the agent's terminal as it runs. Resize the window and the agent's terminal resizes too.
+For an agent that does not speak ACP, the Agent tab has a View switch. Chat shows the agent's screen as plain text, and Terminal shows the live terminal. Tessaly remembers your choice in this browser. The live terminal shows the agent's terminal as it runs. Resize the window and the agent's terminal resizes too.
 
 After the agent exits, the tab shows the end of its output. Tessaly keeps the full output in `~/.tessaly/logs/workspace-<id>.log`, up to 64 MiB per run.
 
