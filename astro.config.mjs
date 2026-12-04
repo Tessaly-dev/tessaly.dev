@@ -54,6 +54,7 @@ export default defineConfig({
             'docs/pull-requests',
             'docs/activity',
             'docs/checkpoints',
+            'docs/tool-calls',
             'docs/updates',
           ],
         },

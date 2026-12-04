@@ -34,6 +34,7 @@ export const lanes: RoadmapLane[] = [
       { title: 'Diff review', body: 'Read every change a workspace made against its base before you ship it.', docs: '/docs/workspaces/#review-changes' },
       { title: 'Activity timeline', body: 'See what happened in each workspace, from agent runs to pull request checks, newest first.', docs: '/docs/activity/' },
       { title: 'Checkpoints', body: 'Roll a workspace back to how its files were after any agent turn, and undo it.', docs: '/docs/checkpoints/' },
+      { title: 'Claude Code tool calls', body: 'See each file Claude Code reads or edits and each command it runs, on the Activity tab.', docs: '/docs/tool-calls/' },
       { title: 'GitHub pull requests and checks', body: 'Open a pull request through your own gh sign-in and follow its CI checks.', docs: '/docs/pull-requests/' },
       { title: 'Passkeys', body: 'Sign in with a passkey, with a login token as the fallback and tess auth reset on the host.', docs: '/docs/sign-in/' },
       { title: 'Remote access', body: 'Reach Tessaly over an SSH tunnel, Tailscale, Cloudflare Tunnel, ngrok or your own HTTPS reverse proxy.', docs: '/docs/remote-access/' },
