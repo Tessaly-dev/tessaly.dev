@@ -53,6 +53,7 @@ export default defineConfig({
             'docs/navigation',
             'docs/pull-requests',
             'docs/activity',
+            'docs/checkpoints',
             'docs/updates',
           ],
         },

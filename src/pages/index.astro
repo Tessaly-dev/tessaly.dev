@@ -58,6 +58,11 @@ const features = [
     icon: 'activity',
   },
   {
+    title: 'Checkpoints',
+    body: 'Tessaly saves the files after every agent turn. If an agent takes a wrong turn, roll back with one click, and undo that too.',
+    icon: 'checkpoint',
+  },
+  {
     title: 'Pull requests and checks',
     body: 'Open a GitHub pull request through your own gh sign-in and follow its CI checks on the workspace. Tessaly stores no GitHub token.',
     icon: 'pr',
@@ -179,6 +184,7 @@ const security = [
                   {f.icon === 'inbox' && <Fragment set:html='<path d="M4 13l2.5-7h11L20 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 13h4.5l1.5 2h4l1.5-2H20"/>' />}
                   {f.icon === 'resume' && <Fragment set:html='<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/><path d="M10 9l5 3-5 3z"/>' />}
                   {f.icon === 'activity' && <Fragment set:html='<path d="M3 12h4l3-8 4 16 3-8h4"/>' />}
+                  {f.icon === 'checkpoint' && <Fragment set:html='<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/>' />}
                   {f.icon === 'diff' && <Fragment set:html='<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7v6M9 10h6M9 17h6"/>' />}
                   {f.icon === 'pr' && <Fragment set:html='<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 8.5v7M18 15.5V10a3 3 0 0 0-3-3h-4"/><path d="M13 5l-2 2 2 2"/>' />}
                   {f.icon === 'phone' && <Fragment set:html='<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>' />}
