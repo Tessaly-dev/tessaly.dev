@@ -27,7 +27,10 @@ function setup(root) {
   const home = path.join(root, 'home');
   fs.mkdirSync(home, { mode: 0o700 });
   const userHome = path.join(root, 'user');
-  write(path.join(userHome, '.gitconfig'), '[user]\n\tname = Demo\n\temail = demo@example.com\n');
+  // origin looks like GitHub, so Tessaly offers pull requests, but pushes go
+  // to a local bare repo.
+  write(path.join(userHome, '.gitconfig'), '[user]\n\tname = Demo\n\temail = demo@example.com\n' +
+    `[url "${path.join(root, 'origin.git')}"]\n\tpushInsteadOf = https://github.com/demo/web-app.git\n`);
 
   // A demo agent: prints a short session, edits a file, then waits for you.
   const agent = path.join(root, 'agent.sh');
@@ -59,17 +62,26 @@ exec cat
   write(busy, `#!/bin/sh
 echo "Task: $1"; i=0; while true; do i=$((i+1)); echo "Checking package $i of 84"; sleep 1; done
 `, 0o755);
+  // A chat agent: fakeacp, the scripted ACP agent from the main repo.
+  const fakeacp = path.join(root, 'fakeacp');
+  execFileSync('go', ['build', '-o', fakeacp, './internal/chat/fakeacp'], { cwd: path.resolve(bin, '../..'), stdio: 'inherit' });
   write(path.join(home, 'config.toml'),
-    `[agents.agent]\ncommand = ["${agent}", "{prompt}"]\n[agents.busy]\ncommand = ["${busy}", "{prompt}"]\n`, 0o600);
+    `[agents.agent]\ncommand = ["${agent}", "{prompt}"]\n[agents.busy]\ncommand = ["${busy}", "{prompt}"]\n` +
+    `[agents.gemini]\ncommand = ["${fakeacp}"]\nchat = true\n`, 0o600);
 
   // A fake gh: "opens" a pull request and reports three checks.
   const fakeBin = path.join(root, 'bin');
   // Fake claude and codex, so Settings lists them as found on this machine.
-  for (const cli of ['claude', 'codex']) write(path.join(fakeBin, cli), '#!/bin/sh\necho "$1"\nexec cat\n', 0o755);
+  // claude-agent-acp makes Claude Code show as a chat agent. Codex has no
+  // adapter here, so Settings shows how to install it.
+  for (const cli of ['claude', 'claude-agent-acp', 'codex']) write(path.join(fakeBin, cli), '#!/bin/sh\necho "$1"\nexec cat\n', 0o755);
   write(path.join(fakeBin, 'gh'), `#!/bin/sh
 case "$1 $2" in
   "pr create") cat >/dev/null; echo "https://github.com/demo/web-app/pull/42" ;;
-  "pr view") echo "https://github.com/demo/web-app/pull/42" ;;
+  "pr view") case "$*" in
+    *statusCheckRollup*) echo '{"state":"OPEN","mergeable":"MERGEABLE","headRefOid":"0123456789abcdef0123456789abcdef01234567","statusCheckRollup":[{"__typename":"CheckRun","name":"lint","status":"COMPLETED","conclusion":"SUCCESS","detailsUrl":"https://github.com/demo/web-app/actions/runs/1"},{"__typename":"CheckRun","name":"test (ubuntu)","status":"COMPLETED","conclusion":"FAILURE","detailsUrl":"https://github.com/demo/web-app/actions/runs/2"},{"__typename":"CheckRun","name":"test (macos)","status":"IN_PROGRESS","conclusion":"","detailsUrl":"https://github.com/demo/web-app/actions/runs/3"}]}' ;;
+    *) echo "https://github.com/demo/web-app/pull/42" ;;
+  esac ;;
   "pr checks") echo '[{"name":"lint","bucket":"pass","link":"https://github.com/demo/web-app/actions/runs/1"},{"name":"test (ubuntu)","bucket":"fail","link":"https://github.com/demo/web-app/actions/runs/2"},{"name":"test (macos)","bucket":"pending","link":"https://github.com/demo/web-app/actions/runs/3"}]'; exit 1 ;;
   *) echo "fake gh: $*" >&2; exit 1 ;;
 esac
@@ -94,8 +106,8 @@ export async function login(user: string, next: string) {
   write(path.join(repo, 'README.md'), '# web-app\n');
   git(repo, 'add', '.');
   git(repo, 'commit', '-q', '-m', 'first');
-  git(repo, 'remote', 'add', 'origin', origin);
-  git(repo, 'push', '-q', 'origin', 'main');
+  git(repo, 'remote', 'add', 'origin', 'https://github.com/demo/web-app.git');
+  git(repo, 'push', '-q', origin, 'main');
   return { home, userHome, fakeBin, code, repo };
 }
 
@@ -168,7 +180,7 @@ export async function login(user: string, next: string) {
     // Settings: add claude in one click, so codex still shows as found.
     await section('Agents');
     const agents = page.getByRole('region', { name: 'Agents' });
-    await agents.getByRole('button', { name: 'Add Claude Code' }).click();
+    await agents.getByRole('button', { name: 'Add Claude Code', exact: true }).click();
     await agents.getByRole('list', { name: 'Agents' }).getByText('claude', { exact: true }).waitFor();
     await shot('agents', { el: agents });
 
@@ -234,8 +246,19 @@ export async function login(user: string, next: string) {
     // The workspace that waits for a reply: its terminal and message box.
     await page.getByRole('button', { name: 'Reply: fix-login' }).click();
     await page.getByLabel('Message to agent').waitFor();
+    await page.getByRole('group', { name: 'View' }).getByRole('button', { name: 'Terminal' }).click();
     await sleep(1500);
     await shot('workspace');
+
+    // A chat agent: an edit with its diff, then a permission request.
+    await make('fix-cookie', 'gemini', 'Please edit the login so the session cookie is cleared.');
+    const box = page.getByLabel('Message to gemini');
+    await box.fill('Now run the tests, and ask me first.');
+    await box.press('Enter');
+    const chat = page.getByRole('region', { name: 'Chat with gemini' });
+    await chat.getByRole('button', { name: 'Allow once' }).waitFor();
+    await sleep(500);
+    await shot('chat', { el: chat });
 
     await menu('Home').click();
     await page.getByRole('button', { name: 'Board' }).click();

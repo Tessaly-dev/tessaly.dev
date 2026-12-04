@@ -4,6 +4,8 @@ description: Talk to agents that speak the Agent Client Protocol in a chat, answ
 since: v0.3.0
 ---
 
+import Screenshot from '../../../components/Screenshot.astro';
+
 Agents that speak the Agent Client Protocol (ACP) show as a chat instead of a terminal. You read their replies, see each file they read or edit, follow their plan, and answer when they ask permission to do something. Other agents keep their terminal, with a text view of their screen as the simple choice.
 
 ## Agents that work as a chat
@@ -36,6 +38,8 @@ Create a workspace with a task, or start the agent from the workspace's Agent ta
 Type in the box at the bottom and press Enter to send. Shift+Enter adds a new line. While the agent works, the button reads Stop turn. Select it to end the turn without stopping the agent.
 
 ## What the chat shows
+
+<Screenshot name="chat" alt="A chat with an agent: an edit with its diff, the plan, and a permission request to run npm test with Allow once, Always allow and Reject" />
 
 - Your messages, and the agent's replies with basic formatting: headings, bold, italic, code, lists and links.
 - Thinking: the agent's reasoning, folded away. Select it to read it.
