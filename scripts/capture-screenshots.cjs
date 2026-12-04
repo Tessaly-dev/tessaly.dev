@@ -260,6 +260,13 @@ export async function login(user: string, next: string) {
     await sleep(500);
     await shot('chat', { el: chat });
 
+    // Typing a slash offers the agent's commands.
+    await chat.getByRole('button', { name: 'Allow once' }).click();
+    await chat.getByRole('button', { name: 'Send' }).waitFor();
+    await box.fill('/');
+    await chat.getByRole('listbox', { name: 'Commands' }).waitFor();
+    await shot('chat-commands', { el: chat });
+
     await menu('Home').click();
     await page.getByRole('button', { name: 'Board' }).click();
     await sleep(800);
