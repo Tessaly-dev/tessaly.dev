@@ -1,0 +1,32 @@
+---
+title: Tokens and cost
+description: See the tokens each Claude Code turn used and what it cost, and set the price of each model.
+since: v0.3.0
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+
+When Claude Code finishes a turn, the Activity tab shows how many tokens the turn used and about what it cost, such as `claude finished its turn, 59.5k tokens, about $0.10`. See the screenshot on [Tool calls](/docs/tool-calls/).
+
+## Where the numbers come from
+
+At the end of each turn, Tessaly reads the token counts from Claude Code's own record of the session, on this machine. It adds up every model reply since your last message: input, output, and prompt cache reads and writes.
+
+Tessaly then prices those tokens with the table in Settings. The dollar figure is an estimate. Your bill depends on your plan, discounts and how your provider counts, so check your provider for what you pay. A model with no price shows tokens and no estimate. Changing a price does not change older entries.
+
+Other agents run in a plain terminal, so Tessaly cannot see their tokens.
+
+## Set model prices
+
+Open Settings and select Model prices. Each row is a model, with its price in US dollars per million tokens for input, output, cache reads and cache writes.
+
+<Screenshot name="model-prices" alt="Settings, Model prices: a table of Claude models with input, output, cache read and cache write prices" />
+
+- To change a price, edit it and select Save. Select Reset to go back to the built-in price.
+- To add a model, fill in Add a model and select Add price. Select Remove to delete it.
+
+A price covers every model name that starts with it, and the longest match wins. So `claude-opus-4-8` also prices `claude-opus-4-8-20260101`, and `claude-opus-5` does not price `claude-opus-5-5`, which has its own row.
+
+The built-in prices are Anthropic's list prices when your version of Tessaly was released. Cache writes use the 5 minute rate.
+
+You can also set prices in [config.toml](/docs/configuration/#pricesmodel). Those win, and Settings shows them read-only.

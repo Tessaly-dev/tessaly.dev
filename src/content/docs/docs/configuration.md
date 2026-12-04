@@ -31,6 +31,12 @@ public_url = "https://tess.example.com"
 [updates]
 channel = "stable"
 
+[prices."claude-opus-5-5"]
+input = 4
+output = 20
+cache_read = 0.2
+cache_write = 5
+
 [agents.claude]
 command = ["claude", "{prompt}"]
 resume = ["claude", "--continue"]
@@ -53,6 +59,19 @@ How Tessaly checks for new versions. Leave it out to check once a day on the sta
 | --- | --- | --- |
 | `check` | `true` | `false` stops every check, and the switch in Settings cannot turn it back on |
 | `channel` | `"stable"` | `"stable"`, `"beta"` or `"nightly"` |
+
+### [prices."\<model\>"]
+
+The price of a model in US dollars per million tokens, which Tessaly uses to [estimate what a turn cost](/docs/cost/). The model name may be the start of longer names, and the longest match wins. You can also set prices in Settings, under Model prices. A price in this file wins, and Settings shows it read-only.
+
+| Key | Default | What it does |
+| --- | --- | --- |
+| `input` | `0` | Price of input tokens |
+| `output` | `0` | Price of output tokens |
+| `cache_read` | `0` | Price of prompt cache reads |
+| `cache_write` | `0` | Price of prompt cache writes |
+
+Each price must be from 0 to 10,000.
 
 ### [agents.\<name\>]
 

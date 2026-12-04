@@ -1,0 +1,26 @@
+---
+title: Activity
+description: See what happened in a workspace, newest first.
+since: v0.3.0
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+
+Every workspace keeps a timeline of what happened in it, so you can catch up on an agent's work at a glance.
+
+## See the activity
+
+Open a workspace and select the Activity tab. The newest entry is at the top. You see:
+
+- When the workspace was created, failed or was archived.
+- When an agent started, resumed, went quiet, stopped or exited, with the first line of its task.
+- Each [checkpoint](/docs/checkpoints/) of the files, and when you restored one.
+- When you opened a pull request or pushed to it, when its checks passed or failed, and when it was merged or closed.
+
+The tab updates while it is open. Select Show older to see entries past the newest 100. Tessaly keeps the newest 5000 entries for each workspace, in its local database. Nothing leaves your machine.
+
+<Screenshot name="activity" alt="The Activity tab with a timeline of events, newest first" />
+
+Tessaly removes common secrets, such as API keys and passwords, from entries before it saves them.
+
+For Claude Code, the tab also shows each [tool call](/docs/tool-calls/) and the end of each turn. Other agents run in a plain terminal, so Tessaly cannot see their tool calls.

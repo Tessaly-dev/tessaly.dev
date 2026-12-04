@@ -1,0 +1,33 @@
+---
+title: Checkpoints
+description: Roll a workspace's files back to how they were after an earlier agent turn, and undo it.
+since: v0.3.0
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+
+Tessaly saves a checkpoint of a workspace's files after each agent turn. If an agent takes a wrong turn, you put the files back the way they were, and you can undo that too.
+
+## When Tessaly takes a checkpoint
+
+Tessaly takes a checkpoint when the agent finishes a turn or goes quiet, which usually means it waits for you, and when it stops. If nothing changed since the last one, it takes none.
+
+Each checkpoint shows on the [Activity](/docs/activity/) tab, with how many files and lines changed since the one before.
+
+## What a checkpoint holds
+
+A checkpoint holds every file in the workspace that git does not ignore, committed or not. Files your `.gitignore` covers, such as `.env`, are never copied. New files over 50 MiB are left out too.
+
+Checkpoints live in your repository as git commits under `refs/tessaly/checkpoints/`. They are not branches or tags, so `git push` never sends them, and taking one does not change your branch, staged changes or stash. Each workspace keeps its newest 200, and archiving a workspace deletes them.
+
+## Restore a checkpoint
+
+1. Stop the agent. You cannot restore while it runs.
+2. On the Activity tab, find the checkpoint and select Restore.
+3. Read the note and select Restore files.
+
+<Screenshot name="checkpoints" alt="The Activity tab with a confirm box to restore checkpoint 1" />
+
+Tessaly first saves your current files as a new checkpoint, then puts back the files as they were. To change your mind, select Undo restore.
+
+A restore changes only files. Commits the agent made stay in the branch history, and your next commit records the rolled back files. Files git ignores stay as they are.

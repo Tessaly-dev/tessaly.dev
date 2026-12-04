@@ -45,7 +45,7 @@ The screenshots in [`src/assets/screenshots/`](src/assets/screenshots/) are real
 node scripts/capture-screenshots.cjs ../tessaly/bin/tess
 ```
 
-The script uses demo data only: a throwaway data folder, a demo repo, fake agents, a local bare repo as `origin` and a fake `gh`. It never touches your own repos, `~/.tessaly` or GitHub, and it rewrites the temp path to `/home/you/code` before each capture. Set `PW_CHROMIUM_PATH` to use a Chromium you already have.
+The script needs Go, because it builds the scripted chat agent `fakeacp` from the main repo next to `bin/tess`. The script uses demo data only: a throwaway data folder, a demo repo, fake agents, a local bare repo as `origin` and a fake `gh`. It never touches your own repos, `~/.tessaly` or GitHub, and it rewrites the temp path to `/home/you/code` before each capture. Set `PW_CHROMIUM_PATH` to use a Chromium you already have.
 
 To show a screenshot on a docs page, the page must be `.mdx`:
 
