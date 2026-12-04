@@ -26,6 +26,7 @@ export const lanes: RoadmapLane[] = [
     items: [
       { title: 'A worktree for every task', body: 'Each workspace gets its own tess/<name> branch and git worktree.', docs: '/docs/workspaces/' },
       { title: 'Any agent CLI', body: 'Set up the agent CLIs you already use in Settings, with installed ones a click away, and start them in a workspace.', docs: '/docs/agents/' },
+      { title: 'Chat with agents', body: 'Agents that speak the Agent Client Protocol show as a chat, with their edits, plans and permission requests. Other agents show their screen as text, or the full terminal.', docs: '/docs/chat/' },
       { title: 'Live terminal', body: 'Watch each agent work in your browser and type into its terminal.', docs: '/docs/agents/#use-the-live-terminal' },
       { title: 'Message the agent', body: 'Reply to an agent or give it a new instruction from a box below its terminal, with y, n and continue a click away.', docs: '/docs/agents/#message-the-agent' },
       { title: 'Command bar and shortcuts', body: 'Press Ctrl+K or ⌘K to jump to any workspace or page, and use familiar keyboard shortcuts.', docs: '/docs/navigation/' },
@@ -50,7 +51,6 @@ export const lanes: RoadmapLane[] = [
     items: [
       { title: 'Phone UI', body: 'Check on agents and review their work from a phone-sized screen.' },
       { title: 'Push notifications', body: 'Get told when an agent needs you.' },
-      { title: 'Agents that speak ACP', body: 'Connect agents through the Agent Client Protocol, next to the agent CLIs you run today.' },
       { title: 'Issue import', body: 'Start tasks from GitHub, Linear, GitLab, Jira or Bitbucket issues.' },
       { title: 'GitLab and Bitbucket', body: 'Open merge and pull requests on GitLab and Bitbucket, with their check status.' },
       { title: 'Merge conflict help', body: 'Spot conflicts between workspaces and get help resolving them.' },
