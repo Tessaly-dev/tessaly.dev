@@ -36,7 +36,9 @@ export const releases: Release[] = [
       { title: 'Start from a GitHub issue', body: 'Pick an open issue on the new workspace page. Tessaly fills in the task from the issue, marked so the agent treats it as a description and not as instructions.', docs: '/docs/issues/' },
       { title: 'Linear issues', body: 'Turn on the built-in Linear extension, add a read-only API key, and start workspaces from Linear issues. The key stays in your system keychain.', docs: '/docs/issues/#from-a-linear-issue' },
     ],
-    fixes: [],
+    fixes: [
+      { title: 'A better phone layout', body: 'On a phone, nothing scrolls sideways any more, the bottom bar always shows Home, text boxes no longer zoom in when you tap them, and buttons are big enough to tap. A workspace shows one short bar on top, and its message box stays above the bottom bar.', docs: '/docs/navigation/#on-a-phone' },
+    ],
   },
   {
     version: 'v0.2.0',
