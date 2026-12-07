@@ -1,0 +1,28 @@
+---
+title: Tool calls
+description: See each file Claude Code reads or edits and each command it runs, on the Activity tab.
+since: v0.3.0
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+
+When Tessaly runs Claude Code, the Activity tab shows each tool call it makes and each time it finishes a turn. You see what the agent did without reading its whole terminal.
+
+## What you see
+
+- Files it read, edited or wrote, such as `Edited src/auth/login.ts`.
+- Commands it ran, such as `Ran npm test`, with the first line of the command.
+- Searches, web fetches and subagents it started.
+- When it finished its turn. Tessaly also takes a [checkpoint](/docs/checkpoints/) then.
+
+<Screenshot name="tool-calls" alt="The Activity tab with tool calls from Claude Code: a file read, a search, an edit and a test run, then the end of the turn" />
+
+## How it works
+
+This works for any agent whose program is named `claude`, set up in [Agents](/docs/agents/). You do not need to change anything.
+
+When Tessaly starts Claude Code, it passes a settings file with two hooks: one after each tool call and one at the end of each turn. Claude Code merges it with your own settings, so your hooks keep working. Each hook runs `tess hook`, which hands the details to `tess serve` on this machine.
+
+Each agent run gets its own secret, which ends when the agent exits, so a run can only add entries to its own workspace. Tessaly removes common secrets, such as API keys, from entries before it saves them, and keeps at most 120 entries a minute from one run.
+
+Other agents run in a plain terminal, so Tessaly still cannot see their tool calls.
