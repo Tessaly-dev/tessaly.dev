@@ -45,7 +45,7 @@ test('the landing page fits a phone screen in light and dark mode', async ({ bro
 test('planned features are marked Coming soon and link nowhere', async ({ page }) => {
   await page.goto('/');
   const soon = page.locator('#features li.soon');
-  await expect(soon).toHaveCount(4);
+  await expect(soon).toHaveCount(3);
   for (const card of await soon.all()) {
     await expect(card.getByText('Coming soon')).toBeVisible();
     await expect(card.locator('a')).toHaveCount(0);
