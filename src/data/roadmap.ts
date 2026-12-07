@@ -63,6 +63,12 @@ export const lanes: RoadmapLane[] = [
       { title: 'Act on review comments', body: 'Send review comments on a pull request back to the agent in its workspace. Turn on automatic checks and Tessaly picks up new comments for you.' },
       { title: 'Start work from a label', body: 'Pick a label in Tessaly. Issues that get it start a workspace on their own.' },
       { title: 'Usage and budgets', body: 'See how long agents ran, and the tokens they used where the agent reports them. Set a daily limit.' },
+      { title: 'Setup and run scripts', body: 'List setup, dev, test and cleanup commands for a repository in one file. Setup runs in every new workspace, and the others are a click away.' },
+      { title: 'Permission modes', body: 'Choose how much an agent asks before it acts: ask for everything, accept edits on its own, or full access. Set a default in Settings and change it per workspace.' },
+      { title: 'Pick the base branch', body: 'Start a workspace from any branch, or from the branch of an open pull request.' },
+      { title: 'Written pull request text', body: 'Have the agent write the pull request title and description from the changes, then edit them before you ship.' },
+      { title: 'Clone from the UI', body: 'Add a repository by pasting its URL or picking one from your GitHub account, instead of a local path only.' },
+      { title: 'Prompt links', body: 'Share a link that opens Tessaly with a task already written. Nothing runs until you send it.' },
     ],
   },
   {
@@ -77,6 +83,7 @@ export const lanes: RoadmapLane[] = [
       { title: 'External secrets', body: 'A new extension type that loads secrets from Azure Key Vault, HashiCorp Vault and other stores.' },
       { title: 'Schedules and webhooks', body: 'Start a task on a schedule, or from a webhook through the local API.' },
       { title: 'Agents check their previews', body: 'Let an agent open its own preview in a browser and check the change it made.' },
+      { title: 'Review pull requests in Tessaly', body: 'Read the diff, comments and checks of a pull request, then approve, merge or turn on auto-merge without leaving Tessaly.' },
     ],
   },
   {
