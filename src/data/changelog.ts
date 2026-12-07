@@ -30,9 +30,11 @@ export const releases: Release[] = [
     version: 'v0.4.0',
     date: '2026-12-14',
     summary:
-      'Tessaly can now tell you when a workspace needs you, with push notifications on your phone or computer.',
+      'Tessaly can now tell you when a workspace needs you, with push notifications on your phone or computer, and start work from GitHub and Linear issues.',
     features: [
       { title: 'Push notifications', body: 'Get a notification when an agent waits for you, asks for approval, finishes or fails. It goes straight to your browser, encrypted, with no Tessaly server in the middle.', docs: '/docs/notifications/' },
+      { title: 'Start from a GitHub issue', body: 'Pick an open issue on the new workspace page. Tessaly fills in the task from the issue, marked so the agent treats it as a description and not as instructions.', docs: '/docs/issues/' },
+      { title: 'Linear issues', body: 'Turn on the built-in Linear extension, add a read-only API key, and start workspaces from Linear issues. The key stays in your system keychain.', docs: '/docs/issues/#from-a-linear-issue' },
     ],
     fixes: [],
   },
