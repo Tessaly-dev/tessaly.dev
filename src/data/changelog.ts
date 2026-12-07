@@ -27,6 +27,21 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: 'v0.3.0',
+    date: '2026-12-07',
+    summary:
+      'Talk to agents in a chat, roll a workspace back to any checkpoint, and follow everything an agent does, with its tool calls, token use and cost in one timeline.',
+    features: [
+      { title: 'Chat with agents', body: 'Agents that speak the Agent Client Protocol show as a chat. Read their replies, see each file they touch, and answer their permission requests. Other agents get a text view next to their terminal.', docs: '/docs/chat/' },
+      { title: 'Slash commands in the chat', body: 'Type / in the chat box to pick from the agent\'s own slash commands and skills.', docs: '/docs/chat/#slash-commands-and-skills' },
+      { title: 'Checkpoints', body: 'Tessaly saves a checkpoint of your files each time the agent finishes a turn or stops. Restore any of them from the Activity tab, and undo the restore if you change your mind.', docs: '/docs/checkpoints/' },
+      { title: 'Activity timeline', body: 'Each workspace has an Activity tab that lists what happened and when, from agent starts to pushes and pull requests.', docs: '/docs/activity/' },
+      { title: 'Claude Code tool calls', body: 'See every tool call and turn Claude Code makes in the activity timeline.', docs: '/docs/tool-calls/' },
+      { title: 'Tokens and cost', body: 'See the tokens each Claude Code turn used and an estimate of its cost, from model prices you set in Settings.', docs: '/docs/cost/' },
+    ],
+    fixes: [],
+  },
+  {
     version: 'v0.2.0',
     date: '2026-11-30',
     summary:
