@@ -57,6 +57,7 @@ export default defineConfig({
             'docs/checkpoints',
             'docs/tool-calls',
             'docs/cost',
+            'docs/notifications',
             'docs/updates',
           ],
         },

@@ -27,6 +27,16 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: 'v0.4.0',
+    date: '2026-12-14',
+    summary:
+      'Tessaly can now tell you when a workspace needs you, with push notifications on your phone or computer.',
+    features: [
+      { title: 'Push notifications', body: 'Get a notification when an agent waits for you, asks for approval, finishes or fails. It goes straight to your browser, encrypted, with no Tessaly server in the middle.', docs: '/docs/notifications/' },
+    ],
+    fixes: [],
+  },
+  {
     version: 'v0.2.0',
     date: '2026-11-30',
     summary:
