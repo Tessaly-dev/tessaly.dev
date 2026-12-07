@@ -50,6 +50,7 @@ export default defineConfig({
             'docs/agents',
             'docs/chat',
             'docs/workspaces',
+            'docs/scripts',
             'docs/issues',
             'docs/home-and-board',
             'docs/navigation',

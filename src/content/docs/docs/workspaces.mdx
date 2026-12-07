@@ -26,13 +26,17 @@ Tessaly turns the name into lower-case letters, digits and dashes, such as `fix-
 
 Tessaly never reuses a branch. If `tess/<name>` already exists, pick another name.
 
+If the repository has a setup script you trust, it runs in the new workspace before the agent starts. See [Scripts](/docs/scripts/). Added in v0.4.0.
+
 ## The workspace page
 
-Each workspace has a page of its own. Its title, a coloured label for its stage and one line on what happens now sit at the top, with Resume, Stop agent and Archive on the right. Three tabs hold the work:
+Each workspace has a page of its own. Its title, a coloured label for its stage and one line on what happens now sit at the top, with Resume, Stop agent and Archive on the right. Tabs hold the work:
 
 - Agent: the [live terminal](/docs/agents/#use-the-live-terminal) and a box to message the agent.
 - Changes: every change the workspace made. See [Review changes](#review-changes).
 - Pull request: open a pull request and follow its checks. See [Pull requests](/docs/pull-requests/).
+- Activity: everything that happened in the workspace. See [Activity](/docs/activity/).
+- Scripts: run the repository's setup, dev, test and cleanup scripts. See [Scripts](/docs/scripts/). Added in v0.4.0.
 
 <Screenshot name="workspace" alt="A workspace page with the Agent tab open, the agent's terminal, a message box and the workspace details" />
 
