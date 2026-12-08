@@ -49,6 +49,8 @@ Read the file before you trust it, as you would a script someone sends you.
 
 When you create a workspace, setup runs once its folder is ready. If you start an agent at the same time, the agent waits: the workspace shows that setup is running and which agent starts when it ends. The agent starts once setup succeeds. If setup fails, or you stop it, the agent does not start, and the **Activity** tab says why. Fix the problem, then select **Run setup** on the **Scripts** tab and start the agent.
 
+Setup does not run on its own in a workspace you start from a fork's pull request. Someone outside your repository wrote that code, and setup often runs it, for example through install scripts. The **Activity** tab says setup did not run. Review the code, then select **Run setup** on the **Scripts** tab.
+
 ## Run and stop scripts
 
 The **Scripts** tab has a button for each script the repository has, and shows its output as it runs. A workspace runs one script at a time, next to its agent, so stop a dev server before you run the tests. Select **Stop** to end a script. Archiving a workspace stops its script too.
