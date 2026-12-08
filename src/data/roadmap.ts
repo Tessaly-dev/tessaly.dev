@@ -42,6 +42,7 @@ export const lanes: RoadmapLane[] = [
       { title: 'Remote access', body: 'Reach Tessaly over an SSH tunnel, Tailscale, Cloudflare Tunnel, ngrok or your own HTTPS reverse proxy.', docs: '/docs/remote-access/' },
       { title: 'Issues from GitHub and Linear', body: 'Start a workspace from a GitHub or Linear issue, with the issue text marked as untrusted for the agent.', docs: '/docs/issues/' },
       { title: 'Pick the base branch', body: 'Start a workspace from any branch, or from an open pull request and push to it.', docs: '/docs/workspaces/#start-from-another-branch' },
+      { title: 'Prompt links', body: 'Share a link that opens Tessaly with a task already written. Nothing runs until you send it.', docs: '/docs/prompt-links/' },
       { title: 'Push notifications', body: 'Get a notification on your phone or computer when a workspace needs you, sent straight to your browser with no Tessaly server.', docs: '/docs/notifications/' },
       { title: 'New version notice', body: 'See when a new release is out on your channel, with a link to what changed. Turn it off in Settings or config.toml.', docs: '/docs/updates/' },
       { title: 'Signed builds', body: 'The release pipeline signs with cosign and attaches an SBOM and build provenance.', docs: '/docs/verify-downloads/' },
@@ -68,7 +69,6 @@ export const lanes: RoadmapLane[] = [
       { title: 'Permission modes', body: 'Choose how much an agent asks before it acts: ask for everything, accept edits on its own, or full access. Set a default in Settings and change it per workspace.' },
       { title: 'Written pull request text', body: 'Have the agent write the pull request title and description from the changes, then edit them before you ship.' },
       { title: 'Clone from the UI', body: 'Add a repository by pasting its URL or picking one from your GitHub account, instead of a local path only.' },
-      { title: 'Prompt links', body: 'Share a link that opens Tessaly with a task already written. Nothing runs until you send it.' },
     ],
   },
   {
