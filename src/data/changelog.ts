@@ -27,6 +27,24 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: 'v0.4.0',
+    date: '2026-12-14',
+    summary:
+      'Tessaly can now tell you when a workspace needs you, with push notifications on your phone or computer, and start work from GitHub and Linear issues.',
+    features: [
+      { title: 'Push notifications', body: 'Get a notification when an agent waits for you, asks for approval, finishes or fails. It goes straight to your browser, encrypted, with no Tessaly server in the middle.', docs: '/docs/notifications/' },
+      { title: 'Start from a GitHub issue', body: 'Pick an open issue on the new workspace page. Tessaly fills in the task from the issue, marked so the agent treats it as a description and not as instructions.', docs: '/docs/issues/' },
+      { title: 'Pick the base branch', body: 'Start a workspace from any local or remote branch, and its pull request goes into that branch.', docs: '/docs/workspaces/#start-from-another-branch' },
+      { title: 'Start from a pull request', body: 'Pick an open pull request to fix its checks or answer its reviews. Shipping pushes to that pull request, so it updates in place.', docs: '/docs/workspaces/#start-from-a-pull-request' },
+      { title: 'Linear issues', body: 'Turn on the built-in Linear extension, add a read-only API key, and start workspaces from Linear issues. The key stays in your system keychain.', docs: '/docs/issues/#from-a-linear-issue' },
+      { title: 'Permission modes', body: 'Choose how much an agent may do before it asks you: supervised, auto-accept edits or full access. Set a default in Settings and change it per workspace. Full access asks for your passkey.', docs: '/docs/permissions/' },
+      { title: 'Prompt links', body: 'Open a link to Tessaly with the task, repository, agent and base branch already filled in. It only drafts the task: nothing starts until you read it and press the button.', docs: '/docs/prompt-links/' },
+    ],
+    fixes: [
+      { title: 'A better phone layout', body: 'On a phone, nothing scrolls sideways any more, the bottom bar always shows Home, text boxes no longer zoom in when you tap them, and buttons are big enough to tap. A workspace shows one short bar on top, and its message box stays above the bottom bar.', docs: '/docs/navigation/#on-a-phone' },
+    ],
+  },
+  {
     version: 'v0.3.0',
     date: '2026-12-07',
     summary:

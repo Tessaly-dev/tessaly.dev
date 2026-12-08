@@ -35,7 +35,9 @@ Tessaly then:
 
 1. commits any changes and new files, with the title as the commit message and your git name and email
 2. pushes the `tess/<name>` branch to `origin`, never with force
-3. opens a pull request into the repository's default branch, or uses the one already open for that branch
+3. opens a pull request into the workspace's [base branch](/docs/workspaces/#start-from-another-branch), or the repository's default branch, or uses the one already open for that branch
+
+A workspace you [started from a pull request](/docs/workspaces/#start-from-a-pull-request) pushes to that pull request's branch instead, and opens no new one.
 
 The panel links to the pull request when it is open. Tessaly refuses if the branch has no changes since the workspace was created.
 
