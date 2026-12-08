@@ -37,6 +37,7 @@ export const releases: Release[] = [
       { title: 'Pick the base branch', body: 'Start a workspace from any local or remote branch, and its pull request goes into that branch.', docs: '/docs/workspaces/#start-from-another-branch' },
       { title: 'Start from a pull request', body: 'Pick an open pull request to fix its checks or answer its reviews. Shipping pushes to that pull request, so it updates in place.', docs: '/docs/workspaces/#start-from-a-pull-request' },
       { title: 'Linear issues', body: 'Turn on the built-in Linear extension, add a read-only API key, and start workspaces from Linear issues. The key stays in your system keychain.', docs: '/docs/issues/#from-a-linear-issue' },
+      { title: 'Setup and run scripts', body: 'Give a repository setup, dev, test and cleanup scripts. Setup gets every new workspace ready before its agent starts, and the others run from the new Scripts tab. Scripts run only once you trust them, and again after any change.', docs: '/docs/scripts/' },
     ],
     fixes: [
       { title: 'A better phone layout', body: 'On a phone, nothing scrolls sideways any more, the bottom bar always shows Home, text boxes no longer zoom in when you tap them, and buttons are big enough to tap. A workspace shows one short bar on top, and its message box stays above the bottom bar.', docs: '/docs/navigation/#on-a-phone' },
