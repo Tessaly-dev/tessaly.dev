@@ -52,6 +52,7 @@ export default defineConfig({
             'docs/permissions',
             'docs/workspaces',
             'docs/issues',
+            'docs/prompt-links',
             'docs/home-and-board',
             'docs/navigation',
             'docs/pull-requests',
