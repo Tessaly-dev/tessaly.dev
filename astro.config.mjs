@@ -49,6 +49,7 @@ export default defineConfig({
             'docs/repositories',
             'docs/agents',
             'docs/chat',
+            'docs/permissions',
             'docs/workspaces',
             'docs/issues',
             'docs/prompt-links',

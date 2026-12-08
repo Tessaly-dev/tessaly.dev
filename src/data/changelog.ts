@@ -37,6 +37,7 @@ export const releases: Release[] = [
       { title: 'Pick the base branch', body: 'Start a workspace from any local or remote branch, and its pull request goes into that branch.', docs: '/docs/workspaces/#start-from-another-branch' },
       { title: 'Start from a pull request', body: 'Pick an open pull request to fix its checks or answer its reviews. Shipping pushes to that pull request, so it updates in place.', docs: '/docs/workspaces/#start-from-a-pull-request' },
       { title: 'Linear issues', body: 'Turn on the built-in Linear extension, add a read-only API key, and start workspaces from Linear issues. The key stays in your system keychain.', docs: '/docs/issues/#from-a-linear-issue' },
+      { title: 'Permission modes', body: 'Choose how much an agent may do before it asks you: supervised, auto-accept edits or full access. Set a default in Settings and change it per workspace. Full access asks for your passkey.', docs: '/docs/permissions/' },
       { title: 'Prompt links', body: 'Open a link to Tessaly with the task, repository, agent and base branch already filled in. It only drafts the task: nothing starts until you read it and press the button.', docs: '/docs/prompt-links/' },
     ],
     fixes: [
