@@ -51,6 +51,7 @@ export default defineConfig({
             'docs/chat',
             'docs/permissions',
             'docs/workspaces',
+            'docs/scripts',
             'docs/issues',
             'docs/prompt-links',
             'docs/home-and-board',

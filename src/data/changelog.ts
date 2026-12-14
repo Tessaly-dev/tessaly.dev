@@ -39,6 +39,7 @@ export const releases: Release[] = [
       { title: 'Linear issues', body: 'Turn on the built-in Linear extension, add a read-only API key, and start workspaces from Linear issues. The key stays in your system keychain.', docs: '/docs/issues/#from-a-linear-issue' },
       { title: 'Permission modes', body: 'Choose how much an agent may do before it asks you: supervised, auto-accept edits or full access. Set a default in Settings and change it per workspace. Full access asks for your passkey.', docs: '/docs/permissions/' },
       { title: 'Prompt links', body: 'Open a link to Tessaly with the task, repository, agent and base branch already filled in. It only drafts the task: nothing starts until you read it and press the button.', docs: '/docs/prompt-links/' },
+      { title: 'Setup and run scripts', body: 'Give a repository setup, dev, test and cleanup scripts. Setup gets every new workspace ready before its agent starts, and the others run from the new Scripts tab. Scripts run only once you trust them, and again after any change.', docs: '/docs/scripts/' },
     ],
     fixes: [
       { title: 'A better phone layout', body: 'On a phone, nothing scrolls sideways any more, the bottom bar always shows Home, text boxes no longer zoom in when you tap them, and buttons are big enough to tap. A workspace shows one short bar on top, and its message box stays above the bottom bar.', docs: '/docs/navigation/#on-a-phone' },

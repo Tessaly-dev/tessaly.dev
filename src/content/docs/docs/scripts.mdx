@@ -1,0 +1,58 @@
+---
+title: Scripts
+description: Get every new workspace ready on its own, and run your dev server and tests with one click.
+since: v0.4.0
+---
+
+A repository can have four scripts. Tessaly runs them in a workspace's folder:
+
+| Script | When it runs | For example |
+| --- | --- | --- |
+| Setup | When you create a workspace | `pnpm install`, or copy `.env` |
+| Dev | When you press **Run dev** | `pnpm dev` |
+| Test | When you press **Run test** | `pnpm test` |
+| Cleanup | When you press **Run cleanup** | `docker compose down` |
+
+All four are optional. Each runs with `sh`, so you can chain commands with `&&` or put one per line.
+
+## Add scripts
+
+1. Open a workspace in the repository and select the **Scripts** tab.
+2. Select **Add scripts**, or **Edit scripts** if the repository has some.
+3. Fill in the scripts you want, then select **Save scripts**. With a passkey, Tessaly asks you to confirm it is you.
+
+Tessaly saves them in `.tessaly/scripts.toml` in your repository's folder. Commit that file to share the scripts with everyone who works on the repository. You can also write it by hand:
+
+```toml
+setup = """
+pnpm install
+cp "$TESSALY_REPO_PATH/.env" .env
+"""
+dev = "pnpm dev"
+test = "pnpm test"
+cleanup = "docker compose down"
+```
+
+`$TESSALY_REPO_PATH` is your repository's own folder, so setup can copy files that git does not track, such as `.env`, into the new workspace. `$TESSALY_WORKSPACE` is the workspace name and `$TESSALY_BRANCH` its branch.
+
+## Trust the scripts
+
+Scripts run on your computer as you, and the file comes from the repository. Anyone who can change the repository can change it, and so can an agent. So Tessaly runs the scripts only once you have read and trusted them:
+
+- When the file is new to Tessaly, or has changed since you trusted it, the **Scripts** tab shows it as it is, with **Trust these scripts**.
+- You trust that exact version. Any change, from a pull, a teammate or an agent, asks you again. Until then, setup does not run in new workspaces and the run buttons are hidden.
+- Scripts you save on the **Scripts** tab count as trusted, since you wrote them.
+
+Read the file before you trust it, as you would a script someone sends you.
+
+## Setup in a new workspace
+
+When you create a workspace, setup runs once its folder is ready. If you start an agent at the same time, the agent waits: the workspace shows that setup is running and which agent starts when it ends. The agent starts once setup succeeds. If setup fails, or you stop it, the agent does not start, and the **Activity** tab says why. Fix the problem, then select **Run setup** on the **Scripts** tab and start the agent.
+
+Setup does not run on its own in a workspace you start from a fork's pull request. Someone outside your repository wrote that code, and setup often runs it, for example through install scripts. The **Activity** tab says setup did not run. Review the code, then select **Run setup** on the **Scripts** tab.
+
+## Run and stop scripts
+
+The **Scripts** tab has a button for each script the repository has, and shows its output as it runs. A workspace runs one script at a time, next to its agent, so stop a dev server before you run the tests. Select **Stop** to end a script. Archiving a workspace stops its script too.
+
+Each script's start and end show on the [Activity](/docs/activity/) tab.
