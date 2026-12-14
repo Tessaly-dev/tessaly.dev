@@ -22,9 +22,39 @@ Tessaly names the workspace after the first words of the task, such as `fix-logi
 
 To create the workspace without starting an agent, select Create without starting. You start one later from the workspace's Agent tab.
 
-Tessaly turns the name into lower-case letters, digits and dashes, such as `fix-login`. Then it creates the branch `tess/fix-login` from the repository's current `HEAD`, and checks it out in a new worktree at `~/.tessaly/worktrees/<repo>/fix-login`.
+Tessaly turns the name into lower-case letters, digits and dashes, such as `fix-login`. Then it creates the branch `tess/fix-login` from the repository's current `HEAD`, or from the [branch](#start-from-another-branch) or [pull request](#start-from-a-pull-request) you picked, and checks it out in a new worktree at `~/.tessaly/worktrees/<repo>/fix-login`.
 
 Tessaly never reuses a branch. If `tess/<name>` already exists, pick another name.
+
+## Start from another branch
+
+Added in v0.4.0.
+
+A new workspace starts from the repository's current `HEAD` unless you pick a base branch:
+
+1. On the New workspace page, open More options.
+2. Under Base branch, pick a local branch, such as `main`, or a remote branch, such as `origin/release`.
+
+The workspace starts from the tip of that branch, and its [pull request](/docs/pull-requests/) goes into it. For a branch on a remote other than `origin`, the pull request goes into the default branch.
+
+The list shows the branches git already knows about, and Tessaly does not fetch for it. To see a branch someone just pushed, run `git fetch` in the repository first.
+
+## Start from a pull request
+
+Added in v0.4.0.
+
+To work on an open pull request, such as to fix a failing check or answer review comments:
+
+1. On the New workspace page, open More options.
+2. Select Start from a pull request, and pick one from the list. Search to narrow it down.
+
+Tessaly fetches the pull request's latest commit from GitHub and starts the workspace there. It names the workspace after the pull request, such as `pr-12-fix-login`, unless you typed a name.
+
+When you ship the workspace, Tessaly pushes to the pull request's own branch, so the same pull request picks up your commits. It never pushes with force. If someone else pushed to that branch in the meantime, the push stops, so you do not overwrite their work.
+
+A pull request from a fork has no branch Tessaly can push to. Shipping its workspace opens a new pull request into the default branch instead.
+
+This needs the [GitHub setup](/docs/pull-requests/#set-up-github) that pull requests use.
 
 ## The workspace page
 

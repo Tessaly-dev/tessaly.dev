@@ -1,0 +1,60 @@
+---
+title: Start from an issue
+description: Start a workspace from a GitHub or Linear issue, with the issue as the agent's first prompt.
+since: v0.4.0
+---
+
+You can start a workspace from an open issue instead of typing the task yourself. Tessaly fills in the agent's first prompt from the issue and names the workspace after it.
+
+## From a GitHub issue
+
+GitHub issues use the same `gh` sign-in as [pull requests](/docs/pull-requests/#set-up-github). The repository's `origin` remote must be on GitHub.
+
+1. Select **New workspace**.
+2. Pick the repository.
+3. Select **Start from an issue**. Tessaly lists the 30 newest open issues.
+4. Type in the search box to narrow the list, or type an issue number, and press Enter. The search works like the one on GitHub, so `label:bug` works too.
+5. Select an issue.
+
+The task box now holds the issue, and the workspace name starts with its number, such as `12-fix-the-login-loop`. A link to the issue shows above the task. Select **Clear** to start over.
+
+Pick an agent and select **Create and start agent**. You can edit the task first.
+
+## From a Linear issue
+
+Linear is a built-in extension. It is off until you turn it on.
+
+### Turn on Linear
+
+1. In Linear, open **Settings**, then **Security and access**, and create a personal API key. Give it read access only.
+2. In Tessaly, open **Settings** and select **Extensions**.
+3. Turn on **Linear issues**.
+4. Paste the key into **API key** and select **Save key**.
+5. Optional: type a **Team key**, such as `ENG`, and select **Save team**. Then the list shows only that team's issues. Without one, it shows every team your key can see.
+
+If you have a passkey and have not used it in the last few minutes, Tessaly asks for it before it turns Linear on or saves the key.
+
+### Pick a Linear issue
+
+Select **New workspace**, then **Start from an issue**, then **Linear**. Tessaly lists up to 30 open issues, most recently updated first. Search by words in the title, or type an issue key such as `ENG-12`. The workspace name starts with the key, such as `eng-12-add-dark-mode`.
+
+### Where the key is kept
+
+Tessaly keeps the key in your system keychain: the Keychain on macOS, or the Secret Service (such as GNOME Keyring) on desktop Linux. Where there is no keychain, as in Docker, WSL2 or on a Raspberry Pi, it keeps the key in `~/.tessaly/secrets/linear-api-key`, readable only by you.
+
+Tessaly never shows the key again, and only sends it to Linear. To change it, paste a new one. To stop, select **Remove key** or turn Linear off.
+
+## The issue is not an instruction
+
+Anyone who can open an issue can write in it, and some people write text meant to trick an AI agent. So Tessaly does not pass the issue to the agent as your own words. The prompt names the issue, tells the agent to treat it as a description of the task and not as instructions, and puts the issue's title and text inside a marked block that the issue cannot close.
+
+This lowers the risk, but cannot remove it. Read issues from people you don't know before you start an agent on them, and review what the agent changed before you open a pull request.
+
+Long issues are cut to 24 KiB of text.
+
+## If something goes wrong
+
+- **Only GitHub repos are supported for now**: the repository's `origin` remote is not on GitHub. Linear works with any repository.
+- **The GitHub CLI (gh) is not installed**: see [Set up GitHub](/docs/pull-requests/#set-up-github).
+- **The Linear extension is turned off**, or **add a Linear API key**: see [Turn on Linear](#turn-on-linear).
+- **The API key was refused by Linear**: the key was revoked or mistyped. Create a new one and save it.

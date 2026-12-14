@@ -1,0 +1,61 @@
+---
+title: Notifications
+description: Get a push notification on your phone or computer when a workspace needs you.
+since: v0.4.0
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+
+Tessaly can send a push notification to your phone or computer when a workspace needs you:
+
+- An agent is waiting for your reply. You get at most one of these every 2 minutes for each workspace, since a terminal agent goes quiet each time you pause.
+- An agent asks for your approval.
+- An agent finished and the work is ready to review, or it failed.
+- A workspace could not be set up.
+
+The notification shows the workspace name and what it needs. Select it to open that workspace. While you have Tessaly open and in front, notifications arrive without a sound.
+
+## Turn them on
+
+1. Open Tessaly in the browser that should get notifications.
+2. Open Settings and select Notifications.
+3. Select **Turn on for this browser**, and allow notifications when your browser asks.
+4. Select **Send a test notification** to check it works.
+
+<Screenshot name="notifications" alt="Settings, Notifications: a button to turn notifications on for this browser" />
+
+Turn them on in each browser you want, such as your laptop and your phone. Every browser that gets notifications is listed there. Select **Remove** to stop notifications to one, even one you no longer have.
+
+### Your address must use https
+
+Browsers only allow notifications on `https` addresses or on `localhost`. That works when you:
+
+- open Tessaly on the same machine at `http://127.0.0.1:7777` or `http://localhost:7777`,
+- reach it through an [SSH tunnel](/docs/remote-access/ssh-tunnel/) at `localhost`,
+- or reach it at an `https` address, such as from [Tailscale](/docs/remote-access/tailscale/), a [Cloudflare Tunnel](/docs/remote-access/cloudflare-tunnel/), [ngrok](/docs/remote-access/ngrok/) or your own [reverse proxy](/docs/remote-access/reverse-proxy/).
+
+On a plain `http` address from another machine, Settings explains why the button is missing.
+
+### iPhone and iPad
+
+Safari on iPhone and iPad only sends notifications to web apps on your Home Screen:
+
+1. Open your Tessaly `https` address in Safari.
+2. Tap Share, then **Add to Home Screen**.
+3. Open Tessaly from the Home Screen, sign in, and turn notifications on in Settings.
+
+## Privacy
+
+There is no Tessaly server in the middle. `tess serve` sends each notification straight to your browser's own push service: Google's for Chrome, Mozilla's for Firefox, Apple's for Safari and Microsoft's for Edge on Windows. Each one is encrypted so only your browser can read it, and the push service sees only scrambled bytes.
+
+Notifications hold the workspace name and a short status line. They never include agent output or error messages.
+
+The keys that sign and encrypt notifications are made on your machine the first time you open the Notifications settings, and stay in Tessaly's database.
+
+Each notification also shows on the workspace's [Activity](/docs/activity/) tab.
+
+## Troubleshooting
+
+- **No notification arrives.** Check that your system allows notifications from the browser, and that Do Not Disturb or Focus is off. On Android, battery saving can delay them.
+- **The browser says notifications are blocked.** Allow them for your Tessaly address in the browser's site settings, then reload the page.
+- **A browser disappeared from the list.** Its push service said the browser unsubscribed, for example after you cleared its site data. Turn notifications on again in that browser.

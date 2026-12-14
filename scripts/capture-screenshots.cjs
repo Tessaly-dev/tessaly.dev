@@ -177,6 +177,10 @@ export async function login(user: string, next: string) {
     await page.getByRole('heading', { name: 'Passkeys' }).waitFor();
     await shot('passkeys', { height: 520 });
 
+    await section('Notifications');
+    await page.getByRole('button', { name: 'Turn on for this browser' }).waitFor();
+    await shot('notifications', { height: 520 });
+
     // Settings: add claude in one click, so codex still shows as found.
     await section('Agents');
     const agents = page.getByRole('region', { name: 'Agents' });
